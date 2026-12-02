@@ -51,6 +51,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .tab{border:0;background:transparent;padding:12px 16px 13px;font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap;display:flex;gap:8px;align-items:center}
 .tab[aria-selected="true"]{color:var(--wine);border-bottom-color:var(--rose)}
 .tab .count{font-size:11px;background:var(--paper);color:var(--wine);border-radius:999px;padding:2px 8px;letter-spacing:0}
+.homebar{text-align:center;margin:34px 0 10px}.home-btn{border:0;background:var(--ink,#1A1A1A);color:#fff;font-weight:700;font-size:15px;letter-spacing:.04em;padding:14px 26px;border-radius:999px;cursor:pointer}
 .tab .soon{font-size:10px;color:var(--muted);letter-spacing:.04em;font-weight:600;text-transform:none}
 
 main{padding-block:22px 40px}
@@ -148,7 +149,7 @@ main{padding-block:22px 40px}
 <header class="top">
   <div class="wrap">
     <div class="bar">
-      <img class="logo" src="img/logo.png?v=3" alt="Yummy Tummy Bakery">
+      <img class="logo" id="home-logo" src="img/logo.png?v=3" alt="Yummy Tummy Bakery" role="button" tabindex="0" style="cursor:pointer">
       <div class="spacer"></div>
       <div class="lang" role="group" aria-label="Language">
         <button id="lang-es" type="button" aria-pressed="true">ES</button>
@@ -168,6 +169,7 @@ main{padding-block:22px 40px}
     <div class="chips" id="chips" role="group"></div>
   </section>
   <div id="content"></div>
+  <div id="homebar"></div>
 </main>
 <p class="foot wrap">Yummy Tummy Bakery · Humble · Valley Ranch · Houston, TX</p>
 
@@ -204,6 +206,7 @@ const T = {
       tabs:{cupcakes:'Cupcakes',cakes:'Pasteles',slices:'Slices',pastries:'Pastries',custom:'Custom Cakes',brunch:'Lunch/Brunch',specials:'Specials'},
       soon:'Pronto', isNew:'Nuevo', all:'Todos',
       tags:{chocolate:'Chocolate',fruit:'Frutales',creamy:'Cremosos',caramel:'Caramelo',kids:'Para niños'},
+      home:'← Volver al inicio',
       soonTitle:'Muy pronto', soonText:{cakes:'Estamos preparando las fotos de nuestros pasteles. Pregunte a nuestro equipo por sabores y tamaños.',
         pastries:'Nuestra selección de pastries llegará muy pronto a este catálogo.',custom:'Pastel personalizado para su evento: pregunte a nuestro equipo y le tomamos el pedido.'},
       out:'Por fuera', in:'Por dentro', side:'De lado', top:'Desde arriba', prev:'‹ Anterior', next:'Siguiente ›',
@@ -231,6 +234,7 @@ const T = {
       tabs:{cupcakes:'Cupcakes',cakes:'Cakes',slices:'Slices',pastries:'Pastries',custom:'Custom Cakes',brunch:'Lunch/Brunch',specials:'Specials'},
       soon:'Soon', isNew:'New', all:'All',
       tags:{chocolate:'Chocolate',fruit:'Fruity',creamy:'Creamy',caramel:'Caramel',kids:'Kids’ favorites'},
+      home:'← Back to home',
       soonTitle:'Coming soon', soonText:{cakes:'We’re photographing our cakes. Ask our team about flavors and sizes.',
         pastries:'Our pastry selection is coming to this catalog soon.',custom:'A custom cake for your event: ask our team and we’ll take your order.'},
       out:'Outside', in:'Inside', side:'Side', top:'From above', prev:'‹ Previous', next:'Next ›',
@@ -443,7 +447,7 @@ const PHOTOS={choc_strawberries:1,rect_r01:2,rect_r02:2,rect_r03:2,rect_r04:2,re
 P.forEach(p => { if (SEASONAL[p.id]) p.seasonal = true; if (PHOTOS[p.id]){ p.photo = true; p.views = PHOTOS[p.id]; } });
 
 
-const BUILD = '202611241310';
+const BUILD = '202612021805';
 let lang = 'es', cat = 'cupcakes', tag = null, current = -1, view = 'out', list = [];
 try { const s = JSON.parse(localStorage.getItem('ytb-cat') || '{}'); if (s.lang) lang = s.lang; } catch(e) {}
 const $ = id => document.getElementById(id);
@@ -519,8 +523,12 @@ function renderAll(){
   document.documentElement.lang = lang;
   $('lang-es').setAttribute('aria-pressed', lang==='es'); $('lang-en').setAttribute('aria-pressed', lang==='en');
   renderTabs(); renderChips(); renderGrid();
+  $('homebar').className = 'homebar';
+  $('homebar').innerHTML = cat !== CATS[0] ? `<button class="home-btn" type="button">${T[lang].home}</button>` : '';
+  const at = $('tab-' + cat); if (at) at.scrollIntoView({block:'nearest', inline:'nearest'});
   if (current >= 0) openP(current, true);
 }
+function goHome(){ cat = CATS[0]; tag = null; renderAll(); $('tabs').scrollLeft = 0; window.scrollTo({top:0, behavior:'smooth'}); }
 function openP(i, keepView){
   current = (i + list.length) % list.length;
   if (!keepView) view = 'out';
@@ -549,7 +557,8 @@ function openP(i, keepView){
 function closeP(){ $('sheet').hidden = true; current = -1; document.body.style.overflow = ''; }
 
 document.addEventListener('click', e => {
-  const tb = e.target.closest('.tab'); if (tb){ cat = tb.dataset.c; tag = null; renderAll(); return; }
+  const tb = e.target.closest('.tab'); if (tb){ cat = tb.dataset.c; tag = null; renderAll(); window.scrollTo({top:0}); return; }
+  if (e.target.closest('.home-btn') || e.target.closest('#home-logo')){ goHome(); return; }
   const ch = e.target.closest('.chip'); if (ch){ tag = ch.dataset.t || null; renderChips(); renderGrid(); return; }
   const cd = e.target.closest('.card'); if (cd){ openP(+cd.dataset.i); return; }
 });
