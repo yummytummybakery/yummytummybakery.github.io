@@ -81,15 +81,58 @@ h1.t{color:var(--pink);-webkit-text-stroke:1.6px var(--pink);font-size:64px}
 .event .sm{font-size:13px;color:var(--mute);letter-spacing:.06em;display:block;margin-top:6px}
 .inc{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
 .inc span{font-size:12.5px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:6px 11px}
+
+/* ===== Diseño navideño (vidrio sobre fondo de temporada) ===== */
+:root{--edge:rgba(255,255,255,.78);--glass:rgba(255,255,255,.42);--glass2:rgba(255,255,255,.62);--acc:#1A1A1A;--gold:#A8802F}
+html{background:#EFB8BB}
+body{background:none}
+.bg{position:fixed;inset:0;z-index:-1;background:#EFB8BB url(../../img/santa-bg.jpg) center top/100% auto no-repeat}
+@media (min-width:720px){.bg{background-size:720px auto}}
+.bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,244,245,0) 0%,rgba(255,244,245,.10) 45%,rgba(255,244,245,.22) 100%)}
+.top{background:var(--glass);border:1px solid var(--edge);border-radius:22px;padding:10px 12px 10px 14px;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.backlink{margin:0;background:rgba(255,255,255,.55);border:1px solid var(--edge);color:var(--ink)}
+.langbox{margin:12px 0 0;padding:14px;border-radius:22px;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);text-align:center}
+.langbox p{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-bottom:10px}
+.lang{display:grid;grid-template-columns:1fr 1fr;gap:8px;border:0;background:none;border-radius:0;overflow:visible}
+.lang button{border:1.5px solid var(--edge);background:rgba(255,255,255,.35);border-radius:999px;font:600 16px/1 inherit;font-family:inherit;letter-spacing:0;color:var(--ink);padding:14px 10px;min-height:48px;cursor:pointer;transition:background .2s,color .2s}
+.lang button.on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.kick{display:table;margin:24px auto 0;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.62);border:1px solid var(--edge);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);text-align:center;font-weight:800;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:#7A5A1E}
+h1.t{color:var(--acc);-webkit-text-stroke:1.4px var(--acc);margin-top:6px;text-shadow:0 2px 20px rgba(255,255,255,.65)}
+.lead{font-weight:500;text-shadow:0 1px 10px rgba(255,240,242,.95),0 0 2px rgba(255,240,242,.9)}
+.facts span{background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-weight:600}
+.step{background:rgba(255,255,255,.30);border:1px solid var(--edge);border-radius:24px;padding:20px 16px 16px;-webkit-backdrop-filter:blur(18px) saturate(130%);backdrop-filter:blur(18px) saturate(130%);box-shadow:0 10px 30px rgba(90,30,40,.10);margin-top:22px}
+.step h2 b{background:var(--acc)}
+.list{background:transparent;border:1px solid var(--edge);border-radius:18px}
+.item{border-top:1px solid var(--edge);transition:background .2s}
+.item.sel{background:rgba(255,255,255,.5)}
+.stp button{border:1.5px solid var(--acc);background:rgba(255,255,255,.5);color:var(--acc)}
+.stp button.plus{background:var(--acc);color:#fff}
+.event{background:var(--glass);border:1.5px solid var(--edge)}
+.inc span{background:rgba(255,255,255,.5);border:1px solid var(--edge)}
+.f input,.f textarea{border:1.5px solid var(--edge);background:var(--glass);transition:background .2s,border-color .2s}
+.f input:focus,.f textarea:focus{border-color:var(--acc);background:var(--glass2)}
+.sum{background:rgba(255,255,255,.45);border:1px solid var(--edge);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.sum .tot{border-top:1px solid rgba(0,0,0,.15)}
+.sum .disc{background:rgba(255,255,255,.5);border:1px solid var(--edge)}
+.bar{background:linear-gradient(to top,rgba(239,184,187,.96) 60%,rgba(239,184,187,0))}
+.bar button{background:var(--acc)}
+.done{background:rgba(255,255,255,.45);border:1px solid var(--edge);border-radius:24px;padding:30px 18px;margin-top:24px;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.done .num{background:var(--acc)}
+.err{color:#8E1F1A;font-weight:600}
+footer{color:var(--ink)}
 </style>
 </head>
 <body>
+<div class="bg" aria-hidden="true"></div>
 <div class="wrap">
   <div class="top">
     <a href="../../" aria-label="Yummy Tummy Bakery"><img class="logo" src="../../img/logo.png" alt="Yummy Tummy Bakery"></a>
-    <div class="lang"><button data-l="en" class="on">EN</button><button data-l="es">ES</button></div>
+    <a class="backlink" id="backlink" href="../../">← <span id="backtxt">Back</span></a>
   </div>
-  <a class="backlink" id="backlink" href="../../">← <span id="backtxt">Back</span></a>
+  <div class="langbox" role="group" aria-label="Choose your language / Elige tu idioma">
+    <p>Choose your language · Elige tu idioma</p>
+    <div class="lang"><button data-l="en" class="on">English</button><button data-l="es">Español</button></div>
+  </div>
 <script>
 (function(){
   var a=document.getElementById('backlink'),t=document.getElementById('backtxt');
@@ -101,6 +144,7 @@ h1.t{color:var(--pink);-webkit-text-stroke:1.6px var(--pink);font-size:64px}
 })();
 </script>
 
+  <p class="kick" data-t="kick"></p>
   <h1 class="t">Santa Brunch</h1>
   <p class="lead" data-t="lead"></p>
   <div class="facts"><span data-t="f1"></span><span data-t="f2"></span></div>
@@ -157,7 +201,7 @@ const TICKETS = [
 ];
 /* ========================== */
 const T={
- en:{lead:'Brunch and photos with Santa at Yummy Tummy. Reserve your table for the family.',
+ en:{kick:'Christmas at Yummy Tummy',lead:'Brunch and photos with Santa at Yummy Tummy. Reserve your table for the family.',
   f1:'Sunday · December 6',f2:'Humble only',
   s1:'How many guests?',s2:'Date & location',s3:'Your information',
   when:'Sunday, December 6',where:'Yummy Tummy · Humble',i1:'🎅 Photos with Santa',i2:'🥞 Brunch',
@@ -170,7 +214,7 @@ const T={
   thanks:'Thank you!',
   doneMsg:(n,a,k)=>`${n}, we received your reservation for the Santa Brunch on Sunday, December 6 at Yummy Tummy Humble (${a} adult${a==1?'':'s'}, ${k} kid${k==1?'':'s'}).`,
   closed:'Santa Brunch reservations are closed. Follow us on Instagram for our next event!'},
- es:{lead:'Brunch y fotos con Santa en Yummy Tummy. Reserve la mesa para toda la familia.',
+ es:{kick:'Navidad en Yummy Tummy',lead:'Brunch y fotos con Santa en Yummy Tummy. Reserve la mesa para toda la familia.',
   f1:'Domingo · 6 de diciembre',f2:'Solo en Humble',
   s1:'¿Cuántas personas?',s2:'Fecha y lugar',s3:'Sus datos',
   when:'Domingo 6 de diciembre',where:'Yummy Tummy · Humble',i1:'🎅 Fotos con Santa',i2:'🥞 Brunch',
@@ -228,7 +272,7 @@ async function send(){
     else{await new Promise(r=>setTimeout(r,700))}
   }catch(x){btn.disabled=false;render();return bad(t.e_net)}
   $('form').style.display='none';$('bar').style.display='none';
-  document.querySelectorAll('.wrap > h1,.wrap > .lead,.facts').forEach(e=>e.style.display='none');
+  document.querySelectorAll('.wrap > h1,.wrap > .kick,.wrap > .lead,.facts').forEach(e=>e.style.display='none');
   $('num').textContent=num;$('doneMsg').textContent=t.doneMsg(name.split(' ')[0],adults,kids);
   $('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
 }
