@@ -17,6 +17,7 @@
 html{background:var(--bg)}
 body{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:radial-gradient(130% 60% at 50% 0%,var(--bg2) 0%,var(--bg) 60%);min-height:100vh}
 .wrap{max-width:560px;margin:0 auto;padding:22px 18px 40px}
+.backlink{display:inline-flex;align-items:center;gap:6px;margin:14px 0 0;padding:9px 16px;border-radius:999px;background:#1A1A1A;color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
 .top{display:flex;justify-content:space-between;align-items:center}
 .logo{width:150px}
 .lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
@@ -38,9 +39,20 @@ footer{text-align:center;font-size:12px;color:var(--mute);margin-top:30px;letter
 <body>
 <div class="wrap">
   <div class="top">
-    <img class="logo" src="../img/logo.png" alt="Yummy Tummy Bakery">
+    <a href="../" aria-label="Yummy Tummy Bakery"><img class="logo" src="../img/logo.png" alt="Yummy Tummy Bakery"></a>
     <div class="lang"><button data-l="en" class="on">EN</button><button data-l="es">ES</button></div>
   </div>
+  <a class="backlink" id="backlink" href="../">← <span id="backtxt">Back</span></a>
+<script>
+(function(){
+  var a=document.getElementById('backlink'),t=document.getElementById('backtxt');
+  function upd(){t.textContent=document.documentElement.lang==='es'?'Volver':'Back';}
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});upd();
+  a.addEventListener('click',function(e){
+    try{ if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){e.preventDefault();history.back();} }catch(x){}
+  });
+})();
+</script>
   <h1 data-t="title"></h1>
   <p class="lead" data-t="lead"></p>
   <div class="dots"><i></i><i></i><i></i></div>
