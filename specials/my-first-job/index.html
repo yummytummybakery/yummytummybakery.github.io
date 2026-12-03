@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My First Job · Yummy Tummy</title>
+<meta name="description" content="Join the Yummy Tummy Bakery team. Customer Service in Humble and New Caney. No experience needed, we train you.">
+<meta property="og:title" content="My First Job · Yummy Tummy Bakery">
+<meta property="og:description" content="Customer Service · Humble & New Caney · No experience needed, we train you.">
+<meta name="theme-color" content="#F1DBDD">
+<link rel="icon" href="../../img/icon-192.png">
+<style>
+@font-face{font-family:IS;src:url(../thanksgiving/fonts/InstrumentSerif-Italic.ttf);font-display:swap}
+@font-face{font-family:ISR;src:url(../thanksgiving/fonts/InstrumentSerif-Regular.ttf);font-display:swap}
+:root{--bg:#F1DBDD;--bg2:#F7E8E9;--card:#FFFFFF;--pink:#C26878;--ink:#1A1A1A;--mute:#6B6B6B;--line:#E4BEC1;--sel:#F8ECED}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:radial-gradient(130% 60% at 50% 0%,var(--bg2) 0%,var(--bg) 60%);min-height:100vh;padding-bottom:120px}
+.wrap{max-width:560px;margin:0 auto;padding:22px 18px 0}
+.backlink{display:inline-flex;align-items:center;gap:6px;margin:14px 0 0;padding:9px 16px;border-radius:999px;background:#1A1A1A;color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{width:150px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--card)}
+.lang button{border:0;background:none;font:600 12px/1 inherit;font-family:inherit;letter-spacing:.12em;color:var(--mute);padding:8px 12px;cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff}
+h1{font-family:IS;font-weight:400;color:var(--pink);font-size:64px;line-height:.9;text-align:center;margin:30px 0 12px;-webkit-text-stroke:1.6px var(--pink);letter-spacing:-.5px}
+.lead{text-align:center;font-size:15px;line-height:1.55;max-width:420px;margin:0 auto}
+.facts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.facts span{font-size:12.5px;letter-spacing:.04em;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+.step{margin-top:30px}
+.step h2{font-family:IS;font-weight:400;font-size:30px;color:var(--ink);display:flex;align-items:baseline;gap:10px;margin-bottom:12px}
+.step h2 b{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:12px;font-weight:700;color:#fff;background:var(--ink);border-radius:999px;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-4px);flex-shrink:0}
+.q{font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px 4px;font-weight:600}
+.q:first-of-type{margin-top:0}
+.q small{text-transform:none;letter-spacing:0;font-weight:400;color:var(--mute);font-size:12.5px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:11px 16px;font:500 15px/1.1 inherit;font-family:inherit;color:var(--ink);cursor:pointer;min-height:44px}
+.chip.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.f{display:block;margin-bottom:12px}
+.f span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px 4px;font-weight:600}
+.f input,.f textarea{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:14px 15px;font-size:16px;font-family:inherit;color:var(--ink);outline:none}
+.f input:focus,.f textarea:focus{border-color:var(--ink)}
+.f textarea{min-height:110px;resize:vertical}
+.count{display:block;text-align:right;font-size:12px;color:var(--mute);margin:4px 4px 0}
+.hp{position:absolute;left:-9999px}
+.consent{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:22px;font-size:14px;line-height:1.45;cursor:pointer}
+.consent input{width:22px;height:22px;flex-shrink:0;margin-top:1px;accent-color:#1A1A1A}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 70%,rgba(241,219,221,0));z-index:5}
+.bar button{display:block;width:100%;max-width:524px;margin:0 auto;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 15px/1 inherit;font-family:inherit;letter-spacing:.18em;text-transform:uppercase;padding:19px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.bar button:disabled{opacity:.45;box-shadow:none}
+.err{color:#B4443F;font-size:13.5px;text-align:center;margin-top:12px;min-height:18px}
+.done{display:none;text-align:center;padding-top:30px}
+.done .num{display:inline-block;font-size:13px;letter-spacing:.2em;font-weight:700;background:var(--ink);color:#fff;border-radius:999px;padding:10px 18px;margin:18px 0}
+.done p{font-size:15.5px;line-height:1.6;max-width:420px;margin:0 auto 12px}
+.closed{display:none;text-align:center;padding:40px 0}
+footer{text-align:center;font-size:12px;color:var(--mute);margin:40px 0 0;letter-spacing:.06em}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../../" aria-label="Yummy Tummy Bakery"><img class="logo" src="../../img/logo.png" alt="Yummy Tummy Bakery"></a>
+    <div class="lang"><button data-l="en" class="on">EN</button><button data-l="es">ES</button></div>
+  </div>
+  <a class="backlink" id="backlink" href="../">← <span id="backtxt">Back</span></a>
+<script>
+(function(){
+  var a=document.getElementById('backlink'),t=document.getElementById('backtxt');
+  function upd(){t.textContent=document.documentElement.lang==='es'?'Volver':'Back';}
+  new MutationObserver(upd).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});upd();
+  a.addEventListener('click',function(e){
+    try{ if(document.referrer && new URL(document.referrer).origin===location.origin && history.length>1){e.preventDefault();history.back();} }catch(x){}
+  });
+})();
+</script>
+
+  <h1>My First Job</h1>
+  <p class="lead" data-t="lead"></p>
+  <div class="facts"><span data-t="f1"></span><span data-t="f2"></span><span data-t="f3"></span><span data-t="f4"></span></div>
+
+  <div id="closed" class="closed"><p class="lead" data-t="closed"></p></div>
+
+  <form id="form" novalidate>
+    <section class="step">
+      <h2><b>1</b><span data-t="s1"></span></h2>
+      <label class="f"><span data-t="name"></span><input id="name" autocomplete="name" required></label>
+      <label class="f"><span data-t="phone"></span><input id="phone" type="tel" autocomplete="tel" inputmode="tel" required></label>
+      <label class="f"><span data-t="email"></span><input id="email" type="email" autocomplete="email" inputmode="email" required></label>
+      <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </section>
+
+    <section class="step">
+      <h2><b>2</b><span data-t="s2"></span></h2>
+      <p class="q" data-t="q_age"></p>
+      <div class="chips" data-group="age" data-single="1"></div>
+      <p class="q" data-t="q_bil"></p>
+      <div class="chips" data-group="bilingual" data-single="1"></div>
+      <p class="q" data-t="q_store"></p>
+      <div class="chips" data-group="store" data-single="1"></div>
+      <p class="q"><span data-t="q_avail"></span> <small data-t="multi"></small></p>
+      <div class="chips" data-group="avail"></div>
+      <p class="q" data-t="q_heard"></p>
+      <div class="chips" data-group="heard" data-single="1"></div>
+    </section>
+
+    <section class="step">
+      <h2><b>3</b><span data-t="s3"></span></h2>
+      <label class="f"><span data-t="why"></span><textarea id="why" maxlength="500"></textarea><small class="count" id="count">0 / 500</small></label>
+      <label class="consent"><input type="checkbox" id="consent"><span data-t="consent"></span></label>
+    </section>
+
+    <p class="err" id="err"></p>
+  </form>
+
+  <div class="done" id="done">
+    <h1 data-t="thanks"></h1>
+    <div class="num" id="num"></div>
+    <p id="doneMsg"></p>
+    <p data-t="next"></p>
+    <p data-t="ty" style="font-family:IS;font-size:28px;margin-top:22px"></p>
+  </div>
+
+  <footer><a href="../" style="color:inherit;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none">← Specials</a><br><br>Yummy Tummy Bakery · Humble · New Caney</footer>
+</div>
+
+<div class="bar" id="bar"><button id="send" type="button"></button></div>
+
+<script>
+/* ===== Configuración ===== */
+const API_URL = '';      // pegar aquí el link /exec del Apps Script "MY FIRST JOB". Vacío = página en "muy pronto".
+const OPEN = true;       // false = cerrar solicitudes
+/* ========================== */
+const OPTS={
+ age:[{v:'Yes',en:'Yes',es:'Sí'},{v:'No (16-17)',en:'No, I am 16 or 17',es:'No, tengo 16 o 17'}],
+ bilingual:[{v:'Yes',en:'Yes, English & Spanish',es:'Sí, inglés y español'},{v:'No',en:'No',es:'No'}],
+ store:[{v:'Humble',en:'Humble',es:'Humble'},{v:'New Caney',en:'New Caney',es:'New Caney'},{v:'Either',en:'Either one',es:'Cualquiera'}],
+ avail:[{v:'Weekday mornings',en:'Weekday mornings',es:'Mañanas entre semana'},{v:'Weekday afternoons',en:'Weekday afternoons',es:'Tardes entre semana'},{v:'Evenings',en:'Evenings',es:'Noches'},{v:'Saturdays',en:'Saturdays',es:'Sábados'},{v:'Sundays',en:'Sundays',es:'Domingos'}],
+ heard:[{v:'Instagram',en:'Instagram',es:'Instagram'},{v:'Facebook',en:'Facebook',es:'Facebook'},{v:'Friend or family',en:'Friend or family',es:'Amigo o familiar'},{v:'In store',en:'In store',es:'En la tienda'},{v:'Other',en:'Other',es:'Otro'}]
+};
+const T={
+ en:{lead:'Love helping people and looking for a job? Join our Customer Service team. No experience needed, we train you.',
+  f1:'Customer Service',f2:'Humble · New Caney',f3:'Flexible part-time',f4:'We train you',
+  s1:'Your information',s2:'About you',s3:'Tell us about you',
+  name:'Full name',phone:'Phone',email:'Email',
+  q_age:'Are you 18 or older?',q_bil:'Are you bilingual?',q_store:'Which location works for you?',q_avail:'When are you available?',multi:'(choose all that apply)',q_heard:'How did you hear about us?',
+  why:'Why would you like to join Yummy Tummy?',
+  consent:'I agree that Yummy Tummy Bakery may contact me by phone, text or email about this position.',
+  send:'Send application',sending:'Sending…',
+  e_name:'Write your full name.',e_phone:'Check your phone number.',e_email:'Check your email address.',e_age:'Tell us if you are 18 or older.',e_bil:'Tell us if you are bilingual.',e_store:'Choose a location.',e_avail:'Choose at least one time you are available.',e_why:'Tell us in a few words why you would like to join us.',e_consent:'Check the box so we can contact you.',e_net:'We could not send your application. Please try again, or send us a DM on Instagram.',
+  thanks:'Thank you!',
+  doneMsg:n=>`${n}, we received your application for our Customer Service team.`,
+  next:'Our team will review it and contact you by phone or email if your profile is a fit. We also sent you a confirmation email.',
+  ty:'Thank you for your interest!',
+  closed:'Applications are not open right now. Follow us on Instagram to hear about our next openings!'},
+ es:{lead:'¿Te gusta atender a las personas y estás buscando trabajo? Únete a nuestro equipo de Atención al Cliente. No necesitas experiencia, nosotros te entrenamos.',
+  f1:'Atención al Cliente',f2:'Humble · New Caney',f3:'Medio tiempo flexible',f4:'Te entrenamos',
+  s1:'Tus datos',s2:'Sobre ti',s3:'Cuéntanos de ti',
+  name:'Nombre completo',phone:'Teléfono',email:'Email',
+  q_age:'¿Tienes 18 años o más?',q_bil:'¿Eres bilingüe?',q_store:'¿Qué sucursal te queda mejor?',q_avail:'¿Cuándo tienes disponibilidad?',multi:'(elige todas las que apliquen)',q_heard:'¿Cómo te enteraste?',
+  why:'¿Por qué te gustaría trabajar en Yummy Tummy?',
+  consent:'Acepto que Yummy Tummy Bakery me contacte por teléfono, mensaje o email sobre esta posición.',
+  send:'Enviar solicitud',sending:'Enviando…',
+  e_name:'Escribe tu nombre completo.',e_phone:'Revisa tu teléfono.',e_email:'Revisa tu email.',e_age:'Dinos si tienes 18 años o más.',e_bil:'Dinos si eres bilingüe.',e_store:'Elige una sucursal.',e_avail:'Elige al menos un horario disponible.',e_why:'Cuéntanos en pocas palabras por qué te gustaría trabajar con nosotros.',e_consent:'Marca la casilla para que podamos contactarte.',e_net:'No pudimos enviar tu solicitud. Intenta de nuevo o escríbenos por DM en Instagram.',
+  thanks:'¡Gracias!',
+  doneMsg:n=>`${n}, recibimos tu solicitud para nuestro equipo de Atención al Cliente.`,
+  next:'Nuestro equipo la va a revisar y te contactará por teléfono o email si tu perfil encaja. También te enviamos un email de confirmación.',
+  ty:'¡Gracias por tu interés!',
+  closed:'Las solicitudes no están abiertas en este momento. ¡Síguenos en Instagram para enterarte de nuestras próximas vacantes!'}
+};
+let L=(()=>{try{return localStorage.getItem('ytb-lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){return 'en'}})();
+const pick={age:'',bilingual:'',store:'',heard:'',avail:[]};
+const $=id=>document.getElementById(id);
+function render(){
+  const t=T[L];document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(typeof v==='string')e.textContent=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  document.querySelectorAll('.chips').forEach(box=>{
+    const g=box.dataset.group;
+    box.innerHTML=OPTS[g].map(o=>{const on=Array.isArray(pick[g])?pick[g].includes(o.v):pick[g]===o.v;
+      return `<button type="button" class="chip${on?' on':''}" data-g="${g}" data-v="${o.v}" aria-pressed="${on}">${o[L]}</button>`}).join('');
+  });
+  $('send').textContent=t.send;
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.l){L=b.dataset.l;try{localStorage.setItem('ytb-lang',L)}catch(x){}render();return}
+  if(b.dataset.g){const g=b.dataset.g,v=b.dataset.v;
+    if(Array.isArray(pick[g])){const i=pick[g].indexOf(v);i<0?pick[g].push(v):pick[g].splice(i,1)}
+    else pick[g]=pick[g]===v?'':v;
+    render()}
+});
+$('why').addEventListener('input',()=>{$('count').textContent=$('why').value.length+' / 500'});
+async function send(){
+  const t=T[L],err=$('err');err.textContent='';
+  const bad=m=>{err.textContent=m;err.scrollIntoView({behavior:'smooth',block:'center'})};
+  const name=$('name').value.trim(),phone=$('phone').value.trim(),email=$('email').value.trim(),why=$('why').value.trim();
+  if(name.length<3||!/\s/.test(name))return bad(t.e_name);
+  if(phone.replace(/\D/g,'').length<10)return bad(t.e_phone);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return bad(t.e_email);
+  if(!pick.age)return bad(t.e_age);
+  if(!pick.bilingual)return bad(t.e_bil);
+  if(!pick.store)return bad(t.e_store);
+  if(!pick.avail.length)return bad(t.e_avail);
+  if(why.length<10)return bad(t.e_why);
+  if(!$('consent').checked)return bad(t.e_consent);
+  const order=OPTS.avail.map(o=>o.v).filter(v=>pick.avail.includes(v));
+  const data={name,phone,email,adult:pick.age,bilingual:pick.bilingual,store:pick.store,avail:order.join(', '),heard:pick.heard,why,consent:'Yes',lang:L,website:$('website').value};
+  const btn=$('send');btn.disabled=true;btn.textContent=t.sending;
+  let num='';
+  try{
+    const r=await fetch(API_URL,{method:'POST',body:JSON.stringify(data),headers:{'Content-Type':'text/plain;charset=utf-8'}});
+    const j=await r.json();if(!j.ok)throw new Error(j.error||'error');num=j.order;
+  }catch(x){btn.disabled=false;render();return bad(t.e_net)}
+  $('form').style.display='none';$('bar').style.display='none';
+  document.querySelectorAll('.wrap > h1,.wrap > .lead,.facts').forEach(e=>e.style.display='none');
+  $('num').textContent=num;$('doneMsg').textContent=t.doneMsg(name.split(' ')[0]);
+  $('done').style.display='block';window.scrollTo({top:0,behavior:'smooth'});
+}
+$('send').addEventListener('click',send);
+if(!OPEN||!API_URL){$('form').style.display='none';$('bar').style.display='none';$('closed').style.display='block'}
+render();
+</script>
+</body>
+</html>
