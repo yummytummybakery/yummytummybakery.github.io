@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Photos with Santa · Yummy Tummy</title>
+<meta name="description" content="Get your photo with Santa by email. Yummy Tummy Bakery.">
+<meta name="theme-color" content="#F1DBDD">
+<link rel="icon" href="../../img/icon-192.png">
+<style>
+@font-face{font-family:IS;src:url(../thanksgiving/fonts/InstrumentSerif-Italic.ttf);font-display:swap}
+:root{--bg:#F1DBDD;--bg2:#F7E8E9;--line:#E4BEC1;--ink:#1A1A1A;--pink:#C26878;--mute:#6B6B6B}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);background:radial-gradient(130% 60% at 50% 0%,var(--bg2) 0%,var(--bg) 60%);min-height:100vh}
+.wrap{max-width:520px;margin:0 auto;padding:22px 18px 40px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{width:140px}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:#fff}
+.lang button{border:0;background:none;font:600 13px/1 inherit;font-family:inherit;letter-spacing:.12em;color:var(--mute);padding:10px 14px;cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff}
+h1{font-family:IS;font-weight:400;color:var(--pink);font-size:56px;line-height:.92;text-align:center;margin:26px 0 12px;-webkit-text-stroke:1.2px var(--pink)}
+.lead{text-align:center;font-size:15.5px;line-height:1.55;max-width:400px;margin:0 auto 22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px 18px}
+.f{display:block;margin-bottom:14px}
+.f span{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px 4px;font-weight:700}
+.f input{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:15px;font-size:17px;font-family:inherit;color:var(--ink);outline:none}
+.f input:focus{border-color:var(--ink)}
+.stp{display:flex;align-items:center;gap:14px}
+.stp button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:#fff;font-size:24px;cursor:pointer}
+.stp button.plus{background:var(--ink);color:#fff}
+.stp output{min-width:30px;text-align:center;font-weight:700;font-size:22px}
+.consent{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;margin-top:6px;cursor:pointer}
+.consent input{width:22px;height:22px;flex-shrink:0;margin-top:1px}
+.hp{position:absolute;left:-9999px}
+.btn{display:block;width:100%;border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 16px/1 inherit;font-family:inherit;letter-spacing:.16em;text-transform:uppercase;padding:20px;margin-top:20px;cursor:pointer}
+.btn:disabled{opacity:.5}
+.err{color:#A3302B;font-weight:600;font-size:14px;text-align:center;margin-top:12px;min-height:18px}
+.done{display:none;text-align:center}
+.show{font-size:15px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:6px 0 10px}
+.code{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-weight:900;font-size:22vw;line-height:1;letter-spacing:-.02em;background:#fff;border:3px solid var(--ink);border-radius:24px;padding:26px 8px;margin:0 auto 16px;max-width:480px}
+@media(min-width:520px){.code{font-size:110px}}
+.name{font-family:IS;font-size:34px;color:var(--pink);margin-bottom:14px}
+.done p{font-size:15.5px;line-height:1.55;max-width:420px;margin:0 auto 10px}
+.closed{display:none;text-align:center;font-size:16px;line-height:1.6;margin-top:30px}
+footer{text-align:center;font-size:12px;color:var(--mute);margin-top:30px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../../"><img class="logo" src="../../img/logo.png" alt="Yummy Tummy Bakery"></a>
+    <div class="lang"><button data-l="en" class="on">EN</button><button data-l="es">ES</button></div>
+  </div>
+
+  <div id="formView">
+    <h1 data-t="title"></h1>
+    <p class="lead" data-t="lead"></p>
+    <div class="card">
+      <label class="f"><span data-t="name"></span><input id="name" autocomplete="name"></label>
+      <label class="f"><span data-t="email"></span><input id="email" type="email" inputmode="email" autocomplete="email"></label>
+      <label class="f"><span data-t="phone"></span><input id="phone" type="tel" inputmode="tel" autocomplete="tel"></label>
+      <div class="f"><span data-t="kids"></span>
+        <div class="stp"><button type="button" id="minus">−</button><output id="kids">1</output><button type="button" class="plus" id="plus">+</button></div>
+      </div>
+      <label class="consent"><input type="checkbox" id="consent"><span data-t="consent"></span></label>
+      <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </div>
+    <button class="btn" id="send" type="button"></button>
+    <p class="err" id="err"></p>
+  </div>
+
+  <div class="done" id="done">
+    <h1 data-t="ready"></h1>
+    <p class="show" data-t="show"></p>
+    <div class="code" id="code"></div>
+    <div class="name" id="who"></div>
+    <p data-t="next"></p>
+    <p style="font-family:IS;font-size:24px;color:var(--pink);margin-top:16px" data-t="merry"></p>
+  </div>
+
+  <p class="closed" id="closed" data-t="closed"></p>
+  <footer>Yummy Tummy Bakery · Humble, TX</footer>
+</div>
+<script>
+const API_URL = '';
+const CLOSE_AT = '2026-12-13T23:59:59-06:00';
+const T={
+ en:{title:'Photos with Santa',lead:'Get your photos with Santa by email, our gift to you! Fill in your info before your photo.',
+  name:'Full name',email:'Email',phone:'Phone (optional)',kids:'How many kids in the photo?',
+  consent:'I agree that Yummy Tummy Bakery may email me my photos with Santa.',send:'Get my number',sending:'Sending…',
+  e_name:'Write your name.',e_email:'Check your email address.',e_consent:'Check the box so we can email your photos.',e_net:'We could not save your info. Please try again or tell our team.',
+  ready:'You are all set!',show:'Show this screen to the photographer',next:'We will email your photos with Santa soon. Thank you for celebrating with us!',merry:'Merry Christmas!',
+  closed:'Registration for photos with Santa is closed. Thank you for celebrating with us!'},
+ es:{title:'Fotos con Santa',lead:'Reciba sus fotos con Santa por email, ¡es nuestro regalo! Llene sus datos antes de su foto.',
+  name:'Nombre completo',email:'Email',phone:'Teléfono (opcional)',kids:'¿Cuántos niños salen en la foto?',
+  consent:'Acepto que Yummy Tummy Bakery me envíe por email mis fotos con Santa.',send:'Obtener mi número',sending:'Enviando…',
+  e_name:'Escriba su nombre.',e_email:'Revise su email.',e_consent:'Marque la casilla para poder enviarle sus fotos.',e_net:'No pudimos guardar sus datos. Intente de nuevo o avísele a nuestro equipo.',
+  ready:'¡Listo!',show:'Muéstrele esta pantalla al fotógrafo',next:'Muy pronto le enviaremos sus fotos con Santa por email. ¡Gracias por celebrar con nosotros!',merry:'¡Feliz Navidad!',
+  closed:'El registro para las fotos con Santa ya cerró. ¡Gracias por celebrar con nosotros!'}
+};
+const $=id=>document.getElementById(id);
+let L=(()=>{try{return localStorage.getItem('ytb-lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){return 'en'}})();
+let kids=1;
+function render(){const t=T[L];document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  $('send').textContent=t.send;$('kids').textContent=kids;}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('ytb-lang',L)}catch(e){}render()});
+$('minus').onclick=()=>{kids=Math.max(0,kids-1);render()};
+$('plus').onclick=()=>{kids=Math.min(10,kids+1);render()};
+$('send').onclick=async()=>{
+  const t=T[L],err=$('err');err.textContent='';
+  const name=$('name').value.trim(),email=$('email').value.trim(),phone=$('phone').value.trim();
+  if(name.length<2)return err.textContent=t.e_name;
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return err.textContent=t.e_email;
+  if(!$('consent').checked)return err.textContent=t.e_consent;
+  const b=$('send');b.disabled=true;b.textContent=t.sending;
+  try{
+    const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
+      body:JSON.stringify({name,email,phone,kids,lang:L,website:$('website').value})});
+    const j=await r.json();if(!j.ok)throw new Error(j.error);
+    $('code').textContent=j.order;$('who').textContent=name;
+    $('formView').style.display='none';$('done').style.display='block';window.scrollTo(0,0);
+  }catch(e){b.disabled=false;b.textContent=t.send;err.textContent=t.e_net}
+};
+render();
+if(!API_URL||new Date()>new Date(CLOSE_AT)){$('formView').style.display='none';$('closed').style.display='block'}
+</script>
+</body>
+</html>
