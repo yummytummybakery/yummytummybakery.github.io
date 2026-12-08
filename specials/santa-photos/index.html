@@ -85,20 +85,20 @@ footer{text-align:center;font-size:12px;color:var(--mute);margin-top:30px}
 </div>
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbwesSDj36fbL5hjX_VRbM9fkAaMauGrHa7bmlfGIEaW8-hiIdNJgCLe-KSfmGnpTyfs/exec';
-const CLOSE_AT = '2026-12-13T23:59:59-06:00';
+const CLOSE_AT = '2026-12-07T20:45:00-06:00';
 const T={
  en:{title:'Photos with Santa',lead:'Get your photos with Santa by email, our gift to you! Fill in your info before your photo.',
   name:'Full name',email:'Email',phone:'Phone (optional)',kids:'How many kids in the photo?',
   consent:'I agree that Yummy Tummy Bakery may email me my photos with Santa.',send:'Get my number',sending:'Sending…',
   e_name:'Write your name.',e_email:'Check your email address.',e_consent:'Check the box so we can email your photos.',e_net:'We could not save your info. Please try again or tell our team.',
   ready:'You are all set!',show:'Show this screen to the photographer',next:'We will email your photos with Santa soon. Thank you for celebrating with us!',merry:'Merry Christmas!',
-  closed:'Registration for photos with Santa is closed. Thank you for celebrating with us!'},
+  closed:'Registration for photos with Santa is closed. If you registered, your photos will arrive by email. Thank you for celebrating with us!'},
  es:{title:'Fotos con Santa',lead:'Reciba sus fotos con Santa por email, ¡es nuestro regalo! Llene sus datos antes de su foto.',
   name:'Nombre completo',email:'Email',phone:'Teléfono (opcional)',kids:'¿Cuántos niños salen en la foto?',
   consent:'Acepto que Yummy Tummy Bakery me envíe por email mis fotos con Santa.',send:'Obtener mi número',sending:'Enviando…',
   e_name:'Escriba su nombre.',e_email:'Revise su email.',e_consent:'Marque la casilla para poder enviarle sus fotos.',e_net:'No pudimos guardar sus datos. Intente de nuevo o avísele a nuestro equipo.',
   ready:'¡Listo!',show:'Muéstrele esta pantalla al fotógrafo',next:'Muy pronto le enviaremos sus fotos con Santa por email. ¡Gracias por celebrar con nosotros!',merry:'¡Feliz Navidad!',
-  closed:'El registro para las fotos con Santa ya cerró. ¡Gracias por celebrar con nosotros!'}
+  closed:'El registro para las fotos con Santa ya cerró. Si se registró, sus fotos le llegarán por email. ¡Gracias por celebrar con nosotros!'}
 };
 const $=id=>document.getElementById(id);
 let L=(()=>{try{return localStorage.getItem('ytb-lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){return 'en'}})();
