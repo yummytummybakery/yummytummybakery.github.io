@@ -45,10 +45,12 @@ h1 b{display:block;font-weight:400;color:var(--gold)}
 .card{padding:22px 18px}
 .f{display:block;margin-bottom:16px}
 .f>span,.lbl{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px 6px;font-weight:700;color:var(--mute)}
-.f input,.f textarea{width:100%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:16px;padding:15px 16px;font-size:17px;font-family:inherit;color:#fff;outline:none;transition:border-color .2s,background .2s}
+.f input,.f textarea,.f select{width:100%;min-width:0;max-width:100%;-webkit-appearance:none;appearance:none;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:16px;padding:15px 16px;font-size:17px;font-family:inherit;color:#fff;outline:none;transition:border-color .2s,background .2s}
 .f textarea{min-height:84px;resize:vertical}
 .f input::placeholder,.f textarea::placeholder{color:rgba(255,255,255,.5)}
-.f input:focus,.f textarea:focus{border-color:#fff;background:rgba(255,255,255,.2)}
+.f select{padding:17px 34px 17px 14px;font-size:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+.f select option{color:#1A1A1A}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:#fff;background:rgba(255,255,255,.2)}
 
 .stores{display:grid;gap:10px;margin-bottom:16px}
 .store{display:flex;gap:12px;align-items:center;text-align:left;width:100%;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.10);border-radius:18px;padding:14px 16px;color:#fff;font-family:inherit;cursor:pointer;transition:all .2s}
@@ -61,7 +63,7 @@ h1 b{display:block;font-weight:400;color:var(--gold)}
 .store.on i::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--ink)}
 
 .row{display:flex;gap:12px}
-.row>*{flex:1}
+.row>*{flex:1;min-width:0}
 .stp{display:flex;align-items:center;justify-content:space-between;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:16px;padding:6px}
 .stp button{width:42px;height:42px;border-radius:12px;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:22px;cursor:pointer}
 .stp button.plus{background:rgba(255,255,255,.9);color:var(--ink)}
@@ -115,7 +117,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);margin-top:28px;text-s
         <div class="f"><span data-t="qty"></span>
           <div class="stp"><button type="button" id="minus">−</button><output id="qty">1</output><button type="button" class="plus" id="plus">+</button></div>
         </div>
-        <label class="f"><span data-t="date"></span><input id="date" type="date"></label>
+        <label class="f"><span data-t="date"></span><select id="date"></select></label>
       </div>
 
       <label class="f"><span data-t="notes"></span><textarea id="notes"></textarea></label>
@@ -144,18 +146,18 @@ const PICKUP_FROM = '2026-12-09', PICKUP_TO = '2026-12-24';
 
 const T={
  en:{back:'← Back',pill:'Order here',name:'Full name',phone:'Phone',email:'Email',where:'Where will you pick it up?',
-  qty:'Cakes',date:'Pickup date',notes:'Notes (optional)',send:'Place my order',sending:'Sending…',
+  qty:'Cakes',date:'Pickup date',pick:'Select',notes:'Notes (optional)',send:'Place my order',sending:'Sending…',
   e_name:'Write your name.',e_phone:'Check your phone number.',e_email:'Check your email address.',e_store:'Choose where you will pick up your order.',
-  e_date:'Choose a pickup date between December 9 and 24.',e_net:'We could not send your order. Please try again, or call us.',
+  e_date:'Choose your pickup date.',e_net:'We could not send your order. Please try again, or call us.',
   thanks:'Thank you!',
   msg1:'Thank you for placing your order with Yummy Tummy Bakery.',
   msg2:'Our team will contact you, and you will receive your online payment link within 24 hours.',
   sign:'Thank you for choosing us!',
   closed:'Merry Christmas Cake orders are closed. Thank you for choosing Yummy Tummy Bakery!'},
  es:{back:'← Volver',pill:'Ordene aquí',name:'Nombre completo',phone:'Teléfono',email:'Email',where:'¿Dónde recogerá su pedido?',
-  qty:'Pasteles',date:'Fecha de retiro',notes:'Notas (opcional)',send:'Hacer mi pedido',sending:'Enviando…',
+  qty:'Pasteles',date:'Fecha de retiro',pick:'Elegir',notes:'Notas (opcional)',send:'Hacer mi pedido',sending:'Enviando…',
   e_name:'Escriba su nombre.',e_phone:'Revise su teléfono.',e_email:'Revise su email.',e_store:'Elija dónde recogerá su pedido.',
-  e_date:'Elija una fecha de retiro entre el 9 y el 24 de diciembre.',e_net:'No pudimos enviar su pedido. Intente de nuevo o llámenos.',
+  e_date:'Elija la fecha de retiro.',e_net:'No pudimos enviar su pedido. Intente de nuevo o llámenos.',
   thanks:'¡Gracias!',
   msg1:'Gracias por realizar su pedido en Yummy Tummy Bakery.',
   msg2:'Nuestro equipo se comunicará con usted y recibirá la opción de pago en línea en menos de 24 horas.',
@@ -187,16 +189,21 @@ function render(){const t=T[L];document.documentElement.lang=L;
   document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});
   document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
   document.querySelectorAll('.store').forEach(b=>b.classList.toggle('on',b.dataset.s===store));
-  $('send').textContent=t.send;$('qty').textContent=qty;}
+  $('send').textContent=t.send;$('qty').textContent=qty;fillDates();}
 document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('ytb-lang',L)}catch(e){}render()});
 document.querySelectorAll('.store').forEach(b=>b.onclick=()=>{store=b.dataset.s;render()});
 $('minus').onclick=()=>{qty=Math.max(1,qty-1);render()};
 $('plus').onclick=()=>{qty=Math.min(10,qty+1);render()};
 $('back').onclick=e=>{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){e.preventDefault();history.back()}};
 
-(function(){const d=new Date(Date.now()+864e5),p=n=>String(n).padStart(2,'0');
-  const today=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
-  $('date').min=today>PICKUP_FROM?today:PICKUP_FROM;$('date').max=PICKUP_TO;})();
+function fillDates(){const sel=$('date'),cur=sel.value,p=n=>String(n).padStart(2,'0');
+  const t0=new Date(Date.now()+864e5),min=`${t0.getFullYear()}-${p(t0.getMonth()+1)}-${p(t0.getDate())}`;
+  const loc=L==='es'?'es-US':'en-US';let h=`<option value="">${T[L].pick}</option>`;
+  for(let d=new Date(PICKUP_FROM+'T12:00:00');;d.setDate(d.getDate()+1)){
+    const v=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;if(v>PICKUP_TO)break;if(v<min)continue;
+    let l=d.toLocaleDateString(loc,{weekday:'short',month:'short',day:'numeric'});l=l.charAt(0).toUpperCase()+l.slice(1);
+    h+=`<option value="${v}">${l}</option>`;}
+  sel.innerHTML=h;sel.value=cur;}
 
 $('send').onclick=async()=>{
   const t=T[L],err=$('err');err.textContent='';
@@ -205,7 +212,7 @@ $('send').onclick=async()=>{
   if(phone.replace(/\D/g,'').length<10)return err.textContent=t.e_phone;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return err.textContent=t.e_email;
   if(!store)return err.textContent=t.e_store;
-  if(!date||date<$('date').min||date>PICKUP_TO)return err.textContent=t.e_date;
+  if(!date)return err.textContent=t.e_date;
   const b=$('send');b.disabled=true;b.textContent=t.sending;
   try{
     const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
