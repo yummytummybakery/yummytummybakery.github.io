@@ -50,6 +50,12 @@ h1 b{display:block;font-weight:400;color:var(--gold)}
 .f input::placeholder,.f textarea::placeholder{color:rgba(255,255,255,.5)}
 .f select{padding:17px 34px 17px 14px;font-size:16px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='white' stroke-width='2' fill='none'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
 .f select option{color:#1A1A1A}
+.datebox{position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;height:56px;padding:0 14px 0 16px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);border-radius:16px;font-size:16px;color:#fff;overflow:hidden;cursor:pointer}
+.datebox #dateTxt{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.datebox #dateTxt.ph{color:rgba(255,255,255,.6)}
+.datebox svg{flex-shrink:0;opacity:.85}
+.datebox input{position:absolute;inset:0;width:100%;height:100%;min-width:0;opacity:0;-webkit-appearance:none;appearance:none;border:0;padding:0;margin:0;font-size:16px;cursor:pointer}
+.datebox:focus-within{border-color:#fff;background:rgba(255,255,255,.2)}
 .f input:focus,.f textarea:focus,.f select:focus{border-color:#fff;background:rgba(255,255,255,.2)}
 
 .stores{display:grid;gap:10px;margin-bottom:16px}
@@ -117,7 +123,11 @@ footer{text-align:center;font-size:12px;color:var(--mute);margin-top:28px;text-s
         <div class="f"><span data-t="qty"></span>
           <div class="stp"><button type="button" id="minus">−</button><output id="qty">1</output><button type="button" class="plus" id="plus">+</button></div>
         </div>
-        <label class="f"><span data-t="date"></span><select id="date"></select></label>
+        <div class="f"><span data-t="date"></span>
+          <label class="datebox"><span id="dateTxt"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <input id="date" type="date" aria-label="Pickup date"></label>
+        </div>
       </div>
 
       <label class="f"><span data-t="notes"></span><textarea id="notes"></textarea></label>
@@ -148,7 +158,7 @@ const T={
  en:{back:'← Back',pill:'Order here',name:'Full name',phone:'Phone',email:'Email',where:'Where will you pick it up?',
   qty:'Cakes',date:'Pickup date',pick:'Select',notes:'Notes (optional)',send:'Place my order',sending:'Sending…',
   e_name:'Write your name.',e_phone:'Check your phone number.',e_email:'Check your email address.',e_store:'Choose where you will pick up your order.',
-  e_date:'Choose your pickup date.',e_net:'We could not send your order. Please try again, or call us.',
+  e_date:'Choose a pickup date between December 9 and 24.',e_net:'We could not send your order. Please try again, or call us.',
   thanks:'Thank you!',
   msg1:'Thank you for placing your order with Yummy Tummy Bakery.',
   msg2:'Our team will contact you, and you will receive your online payment link within 24 hours.',
@@ -157,7 +167,7 @@ const T={
  es:{back:'← Volver',pill:'Ordene aquí',name:'Nombre completo',phone:'Teléfono',email:'Email',where:'¿Dónde recogerá su pedido?',
   qty:'Pasteles',date:'Fecha de retiro',pick:'Elegir',notes:'Notas (opcional)',send:'Hacer mi pedido',sending:'Enviando…',
   e_name:'Escriba su nombre.',e_phone:'Revise su teléfono.',e_email:'Revise su email.',e_store:'Elija dónde recogerá su pedido.',
-  e_date:'Elija la fecha de retiro.',e_net:'No pudimos enviar su pedido. Intente de nuevo o llámenos.',
+  e_date:'Elija una fecha de retiro entre el 9 y el 24 de diciembre.',e_net:'No pudimos enviar su pedido. Intente de nuevo o llámenos.',
   thanks:'¡Gracias!',
   msg1:'Gracias por realizar su pedido en Yummy Tummy Bakery.',
   msg2:'Nuestro equipo se comunicará con usted y recibirá la opción de pago en línea en menos de 24 horas.',
@@ -196,14 +206,17 @@ $('minus').onclick=()=>{qty=Math.max(1,qty-1);render()};
 $('plus').onclick=()=>{qty=Math.min(10,qty+1);render()};
 $('back').onclick=e=>{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){e.preventDefault();history.back()}};
 
-function fillDates(){const sel=$('date'),cur=sel.value,p=n=>String(n).padStart(2,'0');
-  const t0=new Date(Date.now()+864e5),min=`${t0.getFullYear()}-${p(t0.getMonth()+1)}-${p(t0.getDate())}`;
-  const loc=L==='es'?'es-US':'en-US';let h=`<option value="">${T[L].pick}</option>`;
-  for(let d=new Date(PICKUP_FROM+'T12:00:00');;d.setDate(d.getDate()+1)){
-    const v=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;if(v>PICKUP_TO)break;if(v<min)continue;
-    let l=d.toLocaleDateString(loc,{weekday:'short',month:'short',day:'numeric'});l=l.charAt(0).toUpperCase()+l.slice(1);
-    h+=`<option value="${v}">${l}</option>`;}
-  sel.innerHTML=h;sel.value=cur;}
+function fillDates(){const inp=$('date'),txt=$('dateTxt'),p=n=>String(n).padStart(2,'0');
+  const t0=new Date(Date.now()+864e5),tom=`${t0.getFullYear()}-${p(t0.getMonth()+1)}-${p(t0.getDate())}`;
+  inp.min=tom>PICKUP_FROM?tom:PICKUP_FROM;inp.max=PICKUP_TO;
+  const v=inp.value;
+  if(v&&v>=inp.min&&v<=inp.max){const d=new Date(v+'T12:00:00');
+    let l=d.toLocaleDateString(L==='es'?'es-US':'en-US',{weekday:'short',month:'short',day:'numeric'});
+    txt.textContent=l.charAt(0).toUpperCase()+l.slice(1);txt.className='';}
+  else{txt.textContent=T[L].pick;txt.className='ph';}}
+$('date').addEventListener('change',()=>{const i=$('date');
+  if(i.value&&(i.value<i.min||i.value>i.max)){i.value='';$('err').textContent=T[L].e_date;}else $('err').textContent='';fillDates();});
+$('date').addEventListener('input',fillDates);
 
 $('send').onclick=async()=>{
   const t=T[L],err=$('err');err.textContent='';
@@ -212,7 +225,7 @@ $('send').onclick=async()=>{
   if(phone.replace(/\D/g,'').length<10)return err.textContent=t.e_phone;
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return err.textContent=t.e_email;
   if(!store)return err.textContent=t.e_store;
-  if(!date)return err.textContent=t.e_date;
+  if(!date||date<$('date').min||date>PICKUP_TO)return err.textContent=t.e_date;
   const b=$('send');b.disabled=true;b.textContent=t.sending;
   try{
     const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},
