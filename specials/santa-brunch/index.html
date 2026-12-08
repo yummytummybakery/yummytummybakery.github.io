@@ -214,7 +214,7 @@ const T={
   e_items:'Add at least one guest.',e_name:'Write your name.',e_email:'Check your email address.',e_phone:'Check your phone number.',e_net:'We could not send your reservation. Please try again, or call the Humble store.',
   thanks:'Thank you!',
   doneMsg:(n,a,k)=>`${n}, we received your reservation for the Santa Brunch on Sunday, December 6 at Yummy Tummy Humble (${a} adult${a==1?'':'s'}, ${k} kid${k==1?'':'s'}).`,
-  closed:'Santa Brunch reservations are closed. Follow us on Instagram for our next event!'},
+  closed:'The Santa Brunch has ended. Thank you to every family who joined us! Follow us on Instagram for our next event.'},
  es:{kick:'Navidad en Yummy Tummy',lead:'Brunch y fotos con Santa en Yummy Tummy. Reserve la mesa para toda la familia.',
   f1:'Domingo · 6 de diciembre',f2:'Solo en Humble',
   s1:'¿Cuántas personas?',s2:'Fecha y lugar',s3:'Sus datos',
@@ -227,7 +227,7 @@ const T={
   e_items:'Agregue al menos una persona.',e_name:'Escriba su nombre.',e_email:'Revise su email.',e_phone:'Revise su teléfono.',e_net:'No pudimos enviar su reservación. Intente de nuevo o llame a la sucursal de Humble.',
   thanks:'¡Gracias!',
   doneMsg:(n,a,k)=>`${n}, recibimos su reservación para el Santa Brunch del domingo 6 de diciembre en Yummy Tummy Humble (${a} adulto${a==1?'':'s'}, ${k} niño${k==1?'':'s'}).`,
-  closed:'Las reservaciones del Santa Brunch ya cerraron. ¡Síganos en Instagram para nuestro próximo evento!'}
+  closed:'El Santa Brunch ya pasó. ¡Gracias a todas las familias que nos acompañaron! Síganos en Instagram para nuestro próximo evento.'}
 };
 let L=(()=>{try{return localStorage.getItem('ytb-lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){return 'en'}})();
 const qty={};TICKETS.forEach(p=>qty[p.id]=0);
