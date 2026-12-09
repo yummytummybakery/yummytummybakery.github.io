@@ -41,6 +41,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue"
 h1{font-family:IS;font-weight:400;font-size:62px;line-height:.9;color:#fff;text-shadow:0 3px 24px rgba(0,0,0,.45)}
 h1 b{display:block;font-weight:400;color:var(--gold)}
 .price{align-self:center;margin-top:14px;padding:5px 16px 6px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#1A1A1A;font-family:IS;font-size:24px;line-height:1;letter-spacing:.02em;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.desc{max-width:380px;margin:16px auto 0;padding:14px 18px;border-radius:22px;background:rgba(30,6,8,.38);border:1px solid rgba(255,255,255,.3);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);font-size:14.5px;line-height:1.5;color:rgba(255,255,255,.9)}
+.desc b{display:block;margin-top:6px;font-weight:600;color:#fff}
 .pill{display:inline-block;margin:16px auto 0;padding:10px 20px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
 
 .card{padding:22px 18px}
@@ -108,6 +110,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);margin-top:28px;text-s
   <div id="formView">
     <div class="hero">
       <h1>Christmas<b>Cake</b></h1>
+      <p class="desc"><span data-t="inside"></span><b data-t="serves"></b></p>
       <span class="pill glass" data-t="pill"></span>
     </div>
 
@@ -160,7 +163,7 @@ const PICKUP_FROM = '2026-12-09', PICKUP_TO = '2026-12-24';
 
 const T={
  en:{back:'← Back',pill:'Order here',name:'Full name',phone:'Phone',email:'Email',where:'Where will you pick it up?',
-  note:'Our team will contact you to go over the details of your order.',qty:'Cakes',date:'Pickup date',pick:'Select',notes:'Notes (optional)',send:'Place my order',sending:'Sending…',
+  inside:'Pistachio sponge, raspberry and lemon mousse, lemon curd and raspberry confit, with a ruby mirror glaze.',serves:'Serves up to 20. Sweet, citrusy and made for your holiday table.',note:'Our team will contact you to go over the details of your order.',qty:'Cakes',date:'Pickup date',pick:'Select',notes:'Notes (optional)',send:'Place my order',sending:'Sending…',
   e_name:'Write your name.',e_phone:'Check your phone number.',e_email:'Check your email address.',e_store:'Choose where you will pick up your order.',
   e_date:'Choose a pickup date between December 9 and 24.',e_net:'We could not send your order. Please try again, or call us.',
   thanks:'Thank you!',
@@ -169,7 +172,7 @@ const T={
   sign:'Thank you for choosing us!',
   closed:'Christmas Cake orders are closed. Thank you for choosing Yummy Tummy Bakery!'},
  es:{back:'← Volver',pill:'Ordene aquí',name:'Nombre completo',phone:'Teléfono',email:'Email',where:'¿Dónde recogerá su pedido?',
-  note:'Nuestro equipo se comunicará con usted para revisar los detalles de su pedido.',qty:'Pasteles',date:'Fecha de retiro',pick:'Elegir',notes:'Notas (opcional)',send:'Hacer mi pedido',sending:'Enviando…',
+  inside:'Bizcocho de pistacho, mousse de frambuesa y limón, crema de limón y confit de frambuesa, con glaseado espejo rubí.',serves:'Hasta 20 porciones. Dulce, cítrico y hecho para tu mesa navideña.',note:'Nuestro equipo se comunicará con usted para revisar los detalles de su pedido.',qty:'Pasteles',date:'Fecha de retiro',pick:'Elegir',notes:'Notas (opcional)',send:'Hacer mi pedido',sending:'Enviando…',
   e_name:'Escriba su nombre.',e_phone:'Revise su teléfono.',e_email:'Revise su email.',e_store:'Elija dónde recogerá su pedido.',
   e_date:'Elija una fecha de retiro entre el 9 y el 24 de diciembre.',e_net:'No pudimos enviar su pedido. Intente de nuevo o llámenos.',
   thanks:'¡Gracias!',
