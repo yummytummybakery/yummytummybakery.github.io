@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Gift Cards · Yummy Tummy</title>
+<meta name="description" content="Give Yummy Tummy. Digital gift cards of $25, $50 and $100, valid at Humble and Valley Ranch.">
+<meta property="og:title" content="Gift Cards · Yummy Tummy Bakery">
+<meta property="og:description" content="Give something sweet · $25 · $50 · $100">
+<meta property="og:image" content="https://yummytummybakery.github.io/specials/gift-cards/card-100.webp">
+<meta name="theme-color" content="#F6E3E5">
+<link rel="icon" href="../../img/icon-192.png">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<style>
+@font-face{font-family:IS;src:url(../thanksgiving/fonts/InstrumentSerif-Italic.ttf);font-display:swap}
+:root{--rose:#C26878;--ink:#1A1A1A;--mute:#6B6B6B;--line:rgba(255,255,255,.75)}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+html{background:#FFF9F9}
+body{font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Helvetica,Arial,sans-serif;color:var(--ink);min-height:100vh;-webkit-font-smoothing:antialiased;
+  background:linear-gradient(180deg,#F0BCBE 0px,#F6D6D8 520px,#FBEDEE 900px,#FFFFFF 1500px);overflow-x:hidden}
+
+/* Arco navideño: el texto vive dentro del espacio libre del marco */
+.hero{position:relative;margin:0 auto;width:100%;max-width:600px;aspect-ratio:720/890;text-align:center}
+.arch{position:absolute;inset:0;pointer-events:none;background:url(arch.jpg) center top/100% auto no-repeat;
+  -webkit-mask-image:linear-gradient(180deg,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,#000 80%,transparent 100%),linear-gradient(90deg,transparent 0,#000 6%,#000 94%,transparent 100%);mask-composite:intersect}
+.inner{position:absolute;left:30%;right:30%;top:37%;}
+.under{position:absolute;left:20%;right:20%;top:66%}
+@media (max-width:600px){
+  .hero{width:136%;margin-left:-18%}
+  .inner{left:31%;right:31%;top:38%}
+  .under{left:20%;right:20%;top:62%}
+}
+.blob{position:fixed;z-index:0;border-radius:50%;filter:blur(60px);pointer-events:none}
+.b1{width:340px;height:340px;background:#EFB9C2;left:-130px;top:52%;opacity:.6}
+.b2{width:300px;height:300px;background:#F3D39C;right:-120px;top:74%;opacity:.5}
+.b3{width:220px;height:220px;background:#F2C4CB;right:-60px;top:18%;opacity:.45}
+
+.page{position:relative;z-index:1;overflow:hidden}
+.wrap{position:relative;z-index:1;max-width:520px;margin:0 auto;padding:0 18px calc(36px + env(safe-area-inset-bottom))}
+.top{position:absolute;z-index:5;left:0;right:0;max-width:520px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 18px 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top{top:0}
+.back{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.lang button{border:0;background:none;font:600 12px/1 inherit;font-family:inherit;letter-spacing:.12em;color:var(--mute);padding:9px 13px;cursor:pointer}
+.lang button.on{background:var(--ink);color:#fff}
+
+
+.kick{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#8A3A4B}
+h1{font-family:IS;font-weight:400;font-size:clamp(40px,11vw,60px);line-height:.92;margin-top:10px}
+h1 b{display:block;font-weight:400;color:#B0566A}
+.lead{font-size:16px;line-height:1.5;color:#2a2a2a;max-width:330px;margin:0 auto}
+
+/* Tarjetas en abanico; la que se toca se levanta como plástico y pasa al frente */
+.deck{position:relative;aspect-ratio:1.3;margin:-16% 0 0}
+.deck img{position:absolute;left:10%;top:24%;width:80%;aspect-ratio:1581/995;object-fit:cover;border-radius:6%/9.5%;cursor:pointer;
+  box-shadow:0 2px 4px rgba(120,50,60,.08),0 16px 30px rgba(120,50,60,.18),0 36px 56px -12px rgba(120,50,60,.24);
+  transition:transform .6s cubic-bezier(.2,.8,.2,1),filter .6s,box-shadow .6s;will-change:transform}
+.deck img.s0{transform:translate(0,4%) rotate(-2deg);
+  box-shadow:0 4px 8px rgba(120,50,60,.10),0 26px 40px rgba(120,50,60,.22),0 60px 80px -16px rgba(120,50,60,.32)}
+.deck img.s1{transform:translate(-12%,-24%) rotate(-10deg) scale(.86);filter:brightness(.97)}
+.deck img.s2{transform:translate(13%,-30%) rotate(9deg) scale(.82);filter:brightness(.94)}
+.deck img.s0.float{animation:float 4.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translate(0,4%) rotate(-2deg)}50%{transform:translate(0,1.5%) rotate(-1.4deg)}}
+.hint{text-align:center;font-size:12px;color:var(--mute);margin-top:4px;letter-spacing:.04em}
+
+/* Paneles de vidrio */
+.box{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.62),rgba(255,255,255,.34));
+  border:1px solid rgba(255,255,255,.85);border-radius:26px;padding:22px 18px;margin-top:26px;
+  -webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:0 12px 34px rgba(150,70,85,.12),inset 0 1px 0 rgba(255,255,255,.95)}
+.h{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin:0 0 12px 4px}
+.amts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.amts button{border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.55);border-radius:18px;padding:18px 0 16px;font-family:IS;font-size:36px;line-height:1;color:var(--ink);cursor:pointer;transition:all .25s}
+.amts button small{display:block;font-family:-apple-system,"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:8px}
+.amts button.on{background:var(--ink);border-color:var(--ink);color:#fff;transform:translateY(-2px);box-shadow:0 10px 20px rgba(0,0,0,.18)}
+.amts button.on small{color:#E4BEC1}
+.btn{display:block;width:100%;border:0;border-radius:999px;background:var(--ink);color:#fff;font:800 14px/1 inherit;font-family:inherit;letter-spacing:.1em;text-transform:uppercase;padding:21px;margin-top:18px;cursor:pointer;text-align:center;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.btn:active{transform:scale(.98)}
+.secure{display:flex;align-items:center;justify-content:center;gap:6px;font-size:12px;color:var(--mute);margin-top:12px}
+.note{display:none;background:rgba(255,246,224,.85);border:1px solid #F0D48A;color:#6B5310;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;margin-top:14px;text-align:center}
+
+.steps{list-style:none;padding:0;display:grid;gap:14px}
+.steps li{display:flex;gap:14px;align-items:flex-start}
+.steps i{flex-shrink:0;width:34px;height:34px;border-radius:50%;background:rgba(242,213,217,.8);color:var(--rose);font-style:normal;font-family:IS;font-size:22px;display:flex;align-items:center;justify-content:center}
+.steps b{display:block;font-size:16px;margin-top:2px}
+.steps span{display:block;font-size:14px;color:#555;line-height:1.45;margin-top:3px}
+
+.stores{display:grid;gap:10px}
+.store{border:1px solid rgba(255,255,255,.9);border-radius:16px;padding:13px 16px;background:rgba(255,255,255,.5)}
+.store b{display:block;font-size:15px}
+.store small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+
+.fine{font-size:12px;color:var(--mute);line-height:1.6;text-align:center;margin-top:22px;padding:0 10px}
+.sign{font-family:IS;font-size:30px;color:var(--rose);text-align:center;margin-top:24px}
+footer{text-align:center;font-size:12px;color:var(--mute);margin-top:22px}
+/* Pantallas grandes: la guirnalda cubre todo el ancho de la página */
+@media (min-width:601px){
+  .hero{max-width:none;width:100%;aspect-ratio:auto;height:calc(8.6vw + 470px);background:#F0BCBE}
+  .arch{bottom:auto;height:auto;aspect-ratio:2600/890;background:url(arch-wide.jpg) center top/100% auto no-repeat;
+    -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent 100%);mask-image:linear-gradient(180deg,#000 72%,transparent 100%)}
+  .hero{-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent 100%);mask-image:linear-gradient(180deg,#000 75%,transparent 100%)}
+  .inner{left:20%;right:20%;top:calc(8.6vw + 40px)}
+  .under{left:20%;right:20%;top:calc(8.6vw + 290px)}
+  .lead{max-width:480px;font-size:17px}
+  h1{font-size:72px}
+  .top{max-width:none;padding-left:max(18px,calc(16% - 60px));padding-right:max(18px,calc(16% - 60px))}
+  .deck{margin-top:-2%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.box{background:rgba(255,255,255,.82)}}
+</style>
+<script src="../../analytics.js" defer></script>
+</head>
+<body>
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+<div class="page">
+  <div class="top">
+    <a class="back" href="../" id="back" data-t="back"></a>
+    <div class="lang"><button data-l="en" class="on">EN</button><button data-l="es">ES</button></div>
+  </div>
+  <header class="hero">
+    <div class="arch"></div>
+    <div class="inner"><div class="kick" data-t="kick"></div><h1 data-h="h1"></h1></div>
+    <div class="under"><p class="lead" data-t="lead"></p></div>
+  </header>
+<div class="wrap">
+  <div class="deck" id="deck" aria-label="Gift card designs">
+    <img src="card-100.webp" data-a="100" alt="$100 Yummy Tummy gift card">
+    <img src="card-50.webp" data-a="50" alt="$50 Yummy Tummy gift card">
+    <img src="card-25.webp" data-a="25" alt="$25 Yummy Tummy gift card">
+  </div>
+  <p class="hint" data-t="hint"></p>
+
+  <div class="box">
+    <div class="h" data-t="choose"></div>
+    <div class="amts">
+      <button type="button" data-a="25">$25<small data-t="s25"></small></button>
+      <button type="button" data-a="50" class="on">$50<small data-t="s50"></small></button>
+      <button type="button" data-a="100">$100<small data-t="s100"></small></button>
+    </div>
+    <a class="btn" id="buy" href="#"></a>
+    <div class="secure"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span data-t="secure"></span></div>
+    <div class="note" id="note" data-t="pending"></div>
+  </div>
+
+  <div class="box">
+    <div class="h" data-t="how"></div>
+    <ol class="steps">
+      <li><i>1</i><div><b data-t="st1"></b><span data-t="st1d"></span></div></li>
+      <li><i>2</i><div><b data-t="st2"></b><span data-t="st2d"></span></div></li>
+      <li><i>3</i><div><b data-t="st3"></b><span data-t="st3d"></span></div></li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <div class="h" data-t="where"></div>
+    <div class="stores">
+      <div class="store"><b>Humble</b><small>241 FM 1960 East, Humble, TX 77338</small></div>
+      <div class="store"><b>Valley Ranch · New Caney</b><small>21572 Market Place Dr, New Caney, TX 77357</small></div>
+    </div>
+  </div>
+
+  <p class="fine" data-t="fine"></p>
+  <p class="sign" data-t="sign"></p>
+  <footer>Yummy Tummy Bakery · Humble · Valley Ranch</footer>
+</div>
+</div>
+<script>
+/* ── Configuración ──────────────────────────────────────────────
+   CLOVER_URL: el link de la página de gift cards que da Clover
+   (Dashboard › Settings › Business Operations › Sell Digital Gift Cards Online).
+   Mientras esté vacío, la página funciona como vista previa.
+   API_URL: el Apps Script que cuenta visitas y clics (contador de campaña). */
+const CLOVER_URL = '';
+const API_URL = '';
+
+const T={
+ en:{back:'← Back',kick:'Holiday gifting',h1:'Give<b>something sweet</b>',
+  lead:'A Yummy Tummy digital gift card, delivered by email or text in minutes. Valid at both of our bakeries.',
+  hint:'Tap a card to bring it to the front',
+  choose:'Choose an amount',s25:'A sweet treat',s50:'Most popular',s100:'A full celebration',
+  buy:'Buy a ${a} gift card',secure:'Secure checkout by Clover',
+  pending:'Online purchase opens very soon. Thank you for your patience!',
+  how:'How it works',
+  st1:'Choose and pay',st1d:'Pick the amount and complete your purchase on our secure Clover checkout.',
+  st2:'It arrives instantly',st2d:'You or the person you are gifting receives the gift card by email or text, with its own code.',
+  st3:'Enjoy at the bakery',st3d:'Show the code at checkout in Humble or Valley Ranch. Use it all at once or little by little.',
+  where:'Redeem at',
+  fine:'Gift cards do not expire and have no fees. Not redeemable for cash except where required by law. Keep your code safe; it works like cash.',
+  sign:'Thank you for sharing the sweetness!'},
+ es:{back:'← Volver',kick:'Regalos de temporada',h1:'Regale<b>algo dulce</b>',
+  lead:'Una gift card digital de Yummy Tummy que llega por email o mensaje de texto en minutos. Válida en nuestras dos panaderías.',
+  hint:'Toque una tarjeta para traerla al frente',
+  choose:'Elija un monto',s25:'Un antojito',s50:'La favorita',s100:'Toda una celebración',
+  buy:'Comprar gift card de ${a}',secure:'Pago seguro con Clover',
+  pending:'La compra en línea abre muy pronto. ¡Gracias por su paciencia!',
+  how:'Cómo funciona',
+  st1:'Elija y pague',st1d:'Escoja el monto y complete su compra en el pago seguro de Clover.',
+  st2:'Llega al instante',st2d:'Usted o la persona a quien le regala recibe la gift card por email o mensaje, con su propio código.',
+  st3:'Disfrútela en la panadería',st3d:'Muestre el código al pagar en Humble o Valley Ranch. Úsela toda de una vez o poco a poco.',
+  where:'Válida en',
+  fine:'Las gift cards no vencen y no tienen cargos. No se cambian por efectivo, salvo donde la ley lo exija. Cuide su código: funciona como dinero.',
+  sign:'¡Gracias por compartir lo dulce!'}
+};
+{
+const $=id=>document.getElementById(id);
+let L=(()=>{try{return localStorage.getItem('ytb-lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){return 'en'}})();
+let amt=50;
+const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* Canal de donde llegó la visita (contador de clics) */
+const SRC=(()=>{
+  const q=new URLSearchParams(location.search);
+  let s=(q.get('utm_source')||q.get('src')||'').toLowerCase().trim();
+  if(!s){const r=document.referrer;
+    s=/facebook|fb\./.test(r)?'facebook':/instagram/.test(r)?'instagram':/linktr/.test(r)?'linktree':/google/.test(r)?'google':
+      (r&&!r.includes(location.host))?'otro':'directo';}
+  try{const k='ytb-src-gc';if(sessionStorage.getItem(k))return sessionStorage.getItem(k);sessionStorage.setItem(k,s)}catch(e){}
+  return s;
+})();
+function ping(data){
+  if(!API_URL)return;
+  try{fetch(API_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},
+    body:JSON.stringify(Object.assign({page:'gift-cards',src:SRC,lang:L,device:/Mobi|Android|iPhone/i.test(navigator.userAgent)?'Celular':'Computadora'},data))}).catch(()=>{})}catch(e){}
+}
+function countVisit(){try{if(sessionStorage.getItem('ytb-visit-gc'))return;sessionStorage.setItem('ytb-visit-gc','1')}catch(e){}ping({type:'visit'})}
+
+/* Abanico: la elegida al frente (s0); al tocarla se levanta como una tarjeta de plástico */
+const POS={0:'translate(0,4%) rotate(-2deg)',1:'translate(-12%,-24%) rotate(-10deg) scale(.86)',2:'translate(13%,-30%) rotate(9deg) scale(.82)'};
+function layout(lift){
+  const rest=[25,50,100].filter(x=>x!==amt).sort((a,b)=>a-b);
+  const slot={[amt]:0,[rest[0]]:1,[rest[1]]:2};
+  document.querySelectorAll('#deck img').forEach(im=>{
+    const a=+im.dataset.a,s=slot[a],from=im.className.match(/s(\d)/);
+    im.style.zIndex=3-s;
+    im.classList.remove('s0','s1','s2','float');im.classList.add('s'+s);
+    if(s===0){
+      if(lift&&!reduce&&im.animate&&from){
+        const f=POS[from[1]];
+        im.style.zIndex=4;
+        im.animate([
+          {transform:f},
+          {transform:f.replace(/translate\(([^,]+),([^)]+)\)/,'translate($1,calc($2 - 34%))')+' ',offset:.35},
+          {transform:'translate(0,-14%) rotate(0deg) scale(1.07)',offset:.65,boxShadow:'0 30px 60px rgba(120,50,60,.35),0 80px 100px -20px rgba(120,50,60,.35)'},
+          {transform:POS[0]}
+        ],{duration:900,easing:'cubic-bezier(.3,.7,.2,1)'}).onfinish=()=>{im.style.zIndex=3};
+      }
+      setTimeout(()=>{if(im.classList.contains('s0'))im.classList.add('float')},950);
+    }
+  });
+}
+function render(lift){const t=T[L];document.documentElement.lang=L;
+  document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t[e.dataset.t]});
+  document.querySelectorAll('[data-h]').forEach(e=>{e.innerHTML=t[e.dataset.h]});
+  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+  document.querySelectorAll('.amts button').forEach(b=>b.classList.toggle('on',+b.dataset.a===amt));
+  layout(lift);
+  $('buy').textContent=t.buy.replace('{a}',amt);
+  $('buy').href=CLOVER_URL||'#';}
+function pick(a){if(a===amt)return;amt=a;render(true)}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('ytb-lang',L)}catch(e){}render(false)});
+document.querySelectorAll('.amts button').forEach(b=>b.onclick=()=>pick(+b.dataset.a));
+document.querySelectorAll('#deck img').forEach(im=>im.onclick=()=>pick(+im.dataset.a));
+$('back').onclick=e=>{if(document.referrer&&new URL(document.referrer).host===location.host&&history.length>1){e.preventDefault();history.back()}};
+$('buy').onclick=e=>{
+  ping({type:'click',amount:amt});
+  if(!CLOVER_URL){e.preventDefault();$('note').style.display='block';}
+};
+render(false);countVisit();
+}
+</script>
+</body>
+</html>
