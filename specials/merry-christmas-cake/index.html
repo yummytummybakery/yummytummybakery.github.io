@@ -8,7 +8,7 @@
 <meta property="og:title" content="Christmas Cake · Yummy Tummy Bakery">
 <meta property="og:description" content="Order here · Pick up in Humble or Valley Ranch">
 <meta property="og:image" content="https://yummytummybakery.github.io/specials/merry-christmas-cake/og.jpg">
-<meta name="theme-color" content="#2a0a0c">
+<meta name="theme-color" content="#efe9e4">
 <link rel="icon" href="../../img/icon-192.png">
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <style>
@@ -95,23 +95,69 @@ h1 b{display:block;font-weight:400;color:var(--gold)}
 .closed{display:none;text-align:center;padding:26px 20px;font-size:16px;line-height:1.6}
 footer{text-align:center;font-size:12px;color:var(--mute);margin-top:28px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(40,10,12,.72)}}
+
+/* ===== Tema claro: fondo de mármol ===== */
+html{background:#efe9e4;color-scheme:light}
+body{color:#1A1A1A}
+.bg{top:16vh;background:url(bg-marble.jpg) center 18%/cover no-repeat;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14vh);mask-image:linear-gradient(180deg,transparent 0,#000 14vh)}
+.bgtop{position:fixed;inset:0;z-index:-3;background:#f2ede8 url(bg-marble.jpg) center 0/cover no-repeat}
+.bgtop::after{content:"";position:absolute;inset:0;background:rgba(242,237,232,.82)}
+.hero{min-height:0;padding-top:14px}
+.hero .desc{margin-top:30vh}
+.bg::after{background:linear-gradient(180deg,rgba(242,237,232,.55) 0%,rgba(242,237,232,.10) 20%,rgba(242,237,232,0) 40%,rgba(242,237,232,.35) 65%,rgba(242,237,232,.6) 100%)}
+.glass{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 40px rgba(60,30,20,.16),inset 0 1px 0 #fff}
+.back{color:#1A1A1A}
+.lang button{color:#6B6B6B}
+.lang button.on{background:#1A1A1A;color:#fff}
+.logo{filter:none}
+h1{color:#C26878;text-shadow:0 2px 16px rgba(255,255,255,.9)}
+h1 b{color:#B08A2E}
+.desc{background:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.95);color:#3a3a3a;box-shadow:0 8px 28px rgba(60,30,20,.12)}
+.desc b{color:#1A1A1A}
+.price{background:#fff;box-shadow:0 4px 16px rgba(60,30,20,.15)}
+.pill{background:#C26878;border-color:#C26878;color:#fff}
+.f>span,.lbl{color:#6B6B6B}
+.f input,.f textarea,.f select{border:1px solid rgba(26,26,26,.14);background:rgba(255,255,255,.75);color:#1A1A1A}
+.f input::placeholder,.f textarea::placeholder{color:#9a9a9a}
+.f input:focus,.f textarea:focus,.f select:focus{border-color:#C26878;background:#fff}
+.datebox{border:1px solid rgba(26,26,26,.14);background:rgba(255,255,255,.75);color:#1A1A1A}
+.datebox #dateTxt.ph{color:#9a9a9a}
+.datebox:focus-within{border-color:#C26878;background:#fff}
+.store{border:1px solid rgba(26,26,26,.14);background:rgba(255,255,255,.7);color:#1A1A1A}
+.store i{border-color:#9a9a9a}
+.store small{color:#6B6B6B}
+.store.on{background:#1A1A1A;color:#fff;border-color:#1A1A1A}
+.store.on small{color:rgba(255,255,255,.75)}
+.store.on i{border-color:#fff}
+.store.on i::after{background:#fff}
+.stp{border:1px solid rgba(26,26,26,.14);background:rgba(255,255,255,.75)}
+.stp button{background:rgba(26,26,26,.08);color:#1A1A1A}
+.stp button.plus{background:#1A1A1A;color:#fff}
+.note{background:rgba(194,104,120,.10);border:1px solid rgba(194,104,120,.30);color:#3a3a3a}
+.err{color:#B3261E;text-shadow:none}
+.check{background:#1A1A1A;color:#fff}
+.done h2{color:#C26878}
+.done .sign{color:#B08A2E}
+.num{color:#1A1A1A}
+footer{color:#6B6B6B;text-shadow:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:rgba(255,255,255,.9)}}
 </style>
 <script src="../../analytics.js" defer></script>
 </head>
 <body>
-<div class="bg"></div>
+<div class="bgtop"></div><div class="bg"></div>
 <div class="wrap">
   <div class="top">
     <a class="back glass" href="../" id="back" data-t="back"></a>
     <div class="lang glass"><button data-l="en" class="on">EN</button><button data-l="es">ES</button></div>
   </div>
-  <a href="../../"><img class="logo" src="../../img/logo-white.png" alt="Yummy Tummy Bakery"></a>
+  <a href="../../"><img class="logo" src="../../img/logo-dark.png" alt="Yummy Tummy Bakery"></a>
 
   <div id="formView">
     <div class="hero">
       <h1>Christmas<b>Cake</b></h1>
       <p class="desc"><span data-t="inside"></span><b data-t="serves"></b></p>
-      <span class="price">125</span>
+      <span class="price">$125</span>
       <span class="pill glass" data-t="pill"></span>
     </div>
 
@@ -132,7 +178,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);margin-top:28px;text-s
         </div>
         <div class="f"><span data-t="date"></span>
           <label class="datebox"><span id="dateTxt"></span>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
             <input id="date" type="date" aria-label="Pickup date"></label>
         </div>
       </div>
