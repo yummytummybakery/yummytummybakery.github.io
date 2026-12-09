@@ -77,6 +77,8 @@ h1 b{display:block;font-weight:400;color:var(--gold)}
 .stp output{font-weight:700;font-size:20px}
 
 .hp{position:absolute;left:-9999px}
+.note{display:flex;gap:10px;align-items:flex-start;margin:4px 0 0;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);font-size:14px;line-height:1.45;color:rgba(255,255,255,.9)}
+.note span:first-child{flex-shrink:0;font-size:16px;line-height:1.3;opacity:.85}
 .btn{display:block;width:100%;border:0;border-radius:999px;background:linear-gradient(180deg,#F3D27C,#D4A62A);color:#2a1606;font:800 16px/1 inherit;font-family:inherit;letter-spacing:.16em;text-transform:uppercase;padding:20px;margin-top:18px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.6)}
 .btn:disabled{opacity:.6}
 .err{color:#FFD7D2;font-weight:600;font-size:14px;text-align:center;margin-top:12px;min-height:18px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
@@ -133,6 +135,7 @@ footer{text-align:center;font-size:12px;color:var(--mute);margin-top:28px;text-s
 
       <label class="f"><span data-t="notes"></span><textarea id="notes"></textarea></label>
       <input class="hp" id="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="note"><span>ⓘ</span><span data-t="note"></span></p>
       <button class="btn" id="send" type="button"></button>
       <p class="err" id="err"></p>
     </div>
@@ -157,7 +160,7 @@ const PICKUP_FROM = '2026-12-09', PICKUP_TO = '2026-12-24';
 
 const T={
  en:{back:'← Back',pill:'Order here',name:'Full name',phone:'Phone',email:'Email',where:'Where will you pick it up?',
-  qty:'Cakes',date:'Pickup date',pick:'Select',notes:'Notes (optional)',send:'Place my order',sending:'Sending…',
+  note:'Our team will contact you to go over the details of your order.',qty:'Cakes',date:'Pickup date',pick:'Select',notes:'Notes (optional)',send:'Place my order',sending:'Sending…',
   e_name:'Write your name.',e_phone:'Check your phone number.',e_email:'Check your email address.',e_store:'Choose where you will pick up your order.',
   e_date:'Choose a pickup date between December 9 and 24.',e_net:'We could not send your order. Please try again, or call us.',
   thanks:'Thank you!',
@@ -166,7 +169,7 @@ const T={
   sign:'Thank you for choosing us!',
   closed:'Merry Christmas Cake orders are closed. Thank you for choosing Yummy Tummy Bakery!'},
  es:{back:'← Volver',pill:'Ordene aquí',name:'Nombre completo',phone:'Teléfono',email:'Email',where:'¿Dónde recogerá su pedido?',
-  qty:'Pasteles',date:'Fecha de retiro',pick:'Elegir',notes:'Notas (opcional)',send:'Hacer mi pedido',sending:'Enviando…',
+  note:'Nuestro equipo se comunicará con usted para revisar los detalles de su pedido.',qty:'Pasteles',date:'Fecha de retiro',pick:'Elegir',notes:'Notas (opcional)',send:'Hacer mi pedido',sending:'Enviando…',
   e_name:'Escriba su nombre.',e_phone:'Revise su teléfono.',e_email:'Revise su email.',e_store:'Elija dónde recogerá su pedido.',
   e_date:'Elija una fecha de retiro entre el 9 y el 24 de diciembre.',e_net:'No pudimos enviar su pedido. Intente de nuevo o llámenos.',
   thanks:'¡Gracias!',
