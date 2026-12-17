@@ -15,6 +15,7 @@
 <meta name="theme-color" content="#F1DBDD">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <script src="analytics.js" defer></script>
+<script src="specials/specials.js?v=202612170045"></script>
 </head>
 <body>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
@@ -143,6 +144,18 @@ main{padding-block:22px 40px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.pend .steam path{animation:none}}
 .card .pr{font-size:15px;font-weight:700;color:var(--ink);margin-top:2px}
 .cta-box img{width:190px;height:190px;display:block;margin:0 auto 12px;border-radius:12px}.cta-box p{margin:0 0 16px;color:var(--ink)}.cta-box .cta{display:inline-block;background:#1A1A1A;color:#fff;text-decoration:none;font-weight:700;padding:13px 28px;border-radius:999px}
+.sp-list{display:grid;gap:16px;margin-top:16px}
+.sp-card{display:flex;gap:22px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 6px 18px rgba(0,0,0,.04)}
+.sp-txt{flex:1;min-width:0}
+.sp-card .eb{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:6px}
+.sp-card h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(28px,3.4vw,36px);line-height:1.05;color:var(--wine);margin:0}
+.sp-card p{margin:8px 0 0;color:var(--muted);line-height:1.5;font-size:14.5px;max-width:560px}
+.sp-acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.sp-btn{display:inline-flex;align-items:center;gap:7px;border:0;cursor:pointer;font:700 14px/1 inherit;font-family:inherit;padding:13px 20px;border-radius:999px;background:#1A1A1A;color:#fff;text-decoration:none}
+.sp-btn.ghost{background:transparent;color:#1A1A1A;border:1.5px solid #1A1A1A}
+.sp-qr{flex-shrink:0;text-align:center;font-size:12px;color:var(--muted)}
+.sp-qr img{width:130px;height:130px;display:block;border-radius:10px;margin-bottom:6px}
+@media (max-width:640px){.sp-card{flex-direction:column;align-items:stretch}.sp-qr{display:none}}
 .season-box{background:var(--paper);border-radius:18px;padding:28px 20px;text-align:center;border:1.5px dashed var(--line);color:var(--muted);line-height:1.5;margin-top:14px}
 .group .dl{display:inline-block;justify-self:start;margin-top:6px;background:var(--blush);color:var(--wine);font-weight:700;font-size:13px;border-radius:999px;padding:6px 12px}
 </style>
@@ -226,6 +239,7 @@ const T = {
                christmas:{e:'Navidad · Humble y Valley Ranch',h:'Berry Merry Cake',p:'Nuestro pastel de Navidad. Ordénelo en línea y recójalo en Humble o Valley Ranch.',dl:'Ordene aquí',cta:'Ordenar',scan:'Escanee con su teléfono para ordenar',qr:'img/qr-merry-christmas-cake.png',href:'specials/merry-christmas-cake/',empty:'Muy pronto anunciamos los especiales de Navidad.'},
                summer:{e:'Verano',h:'Especiales de verano',p:'Lo fresco de la temporada.',empty:'Muy pronto.'}},
       noSeason:'Muy pronto anunciamos el próximo especial de temporada.',
+      spTitle:'Especiales de temporada', spLead:'Toque para abrir, o compártalo con quien quiera.', spOpen:'Abrir', spShare:'Compartir', spScan:'Escanee',
       orderNote:'<b>POR PEDIDO:</b> lo horneamos especialmente para usted. Pídalo con nuestro equipo con anticipación.',
       sheetNote:'<b>POR PEDIDO · PRECIO SEGÚN TAMAÑO:</b> elija 1/4, 1/2 o plancha completa. Pregunte a nuestro equipo el precio de cada tamaño.',
       season:'Por temporada', seasonNote:'<b>POR TEMPORADA:</b> lo preparamos solo en ciertas épocas del año. Pregunte a nuestro equipo si está disponible.',
@@ -254,6 +268,7 @@ const T = {
                christmas:{e:'Christmas · Humble & Valley Ranch',h:'Berry Merry Cake',p:'Our Christmas cake: Berry Merry Cake. Order online and pick it up in Humble or Valley Ranch.',dl:'Order here',cta:'Order',scan:'Scan with your phone to order',qr:'img/qr-merry-christmas-cake.png',href:'specials/merry-christmas-cake/',empty:'Our Christmas specials are coming soon.'},
                summer:{e:'Summer',h:'Summer specials',p:'Fresh for the season.',empty:'Coming soon.'}},
       noSeason:'Our next seasonal special is coming soon.',
+      spTitle:'Seasonal specials', spLead:'Tap to open, or share it with anyone.', spOpen:'Open', spShare:'Share', spScan:'Scan',
       orderNote:'<b>MADE TO ORDER:</b> we bake it especially for you. Order it with our team in advance.',
       sheetNote:'<b>MADE TO ORDER · PRICE BY SIZE:</b> choose 1/4, 1/2 or a full sheet. Ask our team for the price of each size.',
       season:'Seasonal', seasonNote:'<b>SEASONAL:</b> we only make it at certain times of the year. Ask our team if it’s available.',
@@ -448,7 +463,7 @@ const PHOTOS={choc_strawberries:1,rect_r01:2,rect_r02:2,rect_r03:2,rect_r04:2,re
 P.forEach(p => { if (SEASONAL[p.id]) p.seasonal = true; if (PHOTOS[p.id]){ p.photo = true; p.views = PHOTOS[p.id]; } });
 
 
-const BUILD = '202612091815';
+const BUILD = '202612170045';
 let lang = 'es', cat = 'cupcakes', tag = null, current = -1, view = 'out', list = [];
 try { const s = JSON.parse(localStorage.getItem('ytb-cat') || '{}'); if (s.lang) lang = s.lang; } catch(e) {}
 const $ = id => document.getElementById(id);
@@ -508,15 +523,23 @@ function cardHTML(p,i){ return `
       <div class="tl">${p[lang].tl}</div>${p.price ? `<div class="pr">${p.price}</div>` : ''}
     </button>`; }
 function renderSpecials(){
-  const t = T[lang], act = activeSeasons();
-  list = act.flatMap(s => P.filter(p => p.cat==='specials' && p.season===s.k));
-  if (!act.length){ $('content').innerHTML = `<div class="soonbox"><div class="dots"><i></i><i></i><i></i></div><h2>${t.soonTitle}</h2><p>${t.noSeason}</p></div>`; return; }
-  $('content').innerHTML = act.map(s => {
-    const G = t.seasons[s.k], items = list.map((p,i)=>[p,i]).filter(([p]) => p.season===s.k);
-    return `<section class="group"><header><span class="eb">${G.e}</span><h2>${G.h}</h2><p>${G.p}</p>${G.dl ? `<span class="dl">${G.dl}</span>` : ''}</header>` +
-      (G.cta ? `<div class="season-box cta-box"><img src="${G.qr||'img/qr-santa-brunch.png'}?v=${BUILD}" alt="QR"><p>${G.scan}</p><a class="cta" href="${G.href||'specials/santa-brunch/'}">${G.cta} →</a></div>` : items.length ? `<div class="grid">${items.map(([p,i]) => cardHTML(p,i)).join('')}</div>` : `<div class="season-box">${G.empty}</div>`) + `</section>`;
-  }).join('');
+  const t = T[lang], act = activeSeasons(), sp = (window.YTB_activeSpecials ? YTB_activeSpecials() : []);
+  // productos de temporada con foto (E(...)) en temporadas sin página propia
+  const seas = act.filter(s => !t.seasons[s.k].cta);
+  list = seas.flatMap(s => P.filter(p => p.cat==='specials' && p.season===s.k));
+  if (!sp.length && !list.length){ $('content').innerHTML = `<div class="soonbox"><div class="dots"><i></i><i></i><i></i></div><h2>${t.soonTitle}</h2><p>${t.noSeason}</p></div>`; return; }
+  let html = `<section class="group"><header><p>${t.spLead}</p></header><div class="sp-list">` +
+    sp.map((s,i) => { const c = s[lang]; return `<article class="sp-card">
+      <div class="sp-txt"><span class="eb">${c.e||''}</span><h3>${c.t}</h3><p>${c.d}</p>
+        <div class="sp-acts"><a class="sp-btn" href="specials/${s.slug}/">${c.cta||t.spOpen} →</a><button class="sp-btn ghost" type="button" data-share="${i}">${SHARE_SVG} ${t.spShare}</button></div></div>
+      ${s.qr ? `<div class="sp-qr"><img src="${s.qr}?v=${BUILD}" alt="QR" loading="lazy"><span>${t.spScan}</span></div>` : ''}
+    </article>`; }).join('') + `</div></section>`;
+  html += seas.map(s => { const G = t.seasons[s.k], items = list.map((p,i)=>[p,i]).filter(([p]) => p.season===s.k);
+    return items.length ? `<section class="group"><header><span class="eb">${G.e}</span><h2>${G.h}</h2><p>${G.p}</p></header><div class="grid">${items.map(([p,i]) => cardHTML(p,i)).join('')}</div></section>` : ''; }).join('');
+  $('content').innerHTML = html;
+  $('content').querySelectorAll('[data-share]').forEach(b => b.onclick = e => { e.stopPropagation(); YTB_shareSpecial(sp[+b.dataset.share], lang, b); });
 }
+const SHARE_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13"/><path d="M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>';
 function badge(p){ const t=T[lang]; return p.seasonal ? `<span class="season low">${t.season}</span>` : (p.group==='order'||p.group==='sheet') ? `<span class="season">${t.order}</span>` : ''; }
 const CAM = '<svg viewBox="0 0 48 40" aria-hidden="true"><rect x="3" y="9" width="42" height="28" rx="6" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M16 9l3-5h10l3 5" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="24" cy="23" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>';
 function pend(p){ const t=T[lang]; return `<div class="pend" title="${p.code}"><div class="cam"><svg class="steam" viewBox="0 0 40 16" aria-hidden="true"><path d="M10 15c-3-3 3-5 0-8s3-5 0-6"/><path d="M20 15c-3-3 3-5 0-8s3-5 0-6"/><path d="M30 15c-3-3 3-5 0-8s3-5 0-6"/></svg>${CAM}</div><div class="pt">${t.pending}</div><div class="ps">${t.pendSub}</div><div class="pn">${t.pendNote}</div></div>`; }
