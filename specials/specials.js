@@ -37,3 +37,12 @@ window.YTB_shareSpecial = async function(s, lang, btn){
   }
   if (btn) { const o = btn.innerHTML; btn.innerHTML = lang === 'es' ? '✓ Link copiado' : '✓ Link copied'; setTimeout(() => btn.innerHTML = o, 2000); }
 };
+/* Email: abre la app de correo con asunto y link ya escritos. */
+window.YTB_mailHref = function(s, lang){
+  const c = s[lang] || s.en, url = 'https://yummytummybakery.github.io/specials/' + s.slug + '/?utm_source=email';
+  const subj = c.t + ' · Yummy Tummy Bakery';
+  const body = lang === 'es'
+    ? `${c.d}\n\n${c.cta || 'Abrir'} aquí: ${url}\n\nYummy Tummy Bakery · Humble · Valley Ranch`
+    : `${c.d}\n\n${c.cta || 'Open'} here: ${url}\n\nYummy Tummy Bakery · Humble · Valley Ranch`;
+  return 'mailto:?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+};
