@@ -18,7 +18,7 @@
 <link rel="stylesheet" href="os-theme.css?v=1">
 <script>(function(){try{var q=new URLSearchParams(location.search).get('look');if(q==='os')localStorage.setItem('ytb-look','os');if(q==='classic')localStorage.removeItem('ytb-look');if(localStorage.getItem('ytb-look')==='os')document.documentElement.classList.add('os');}catch(e){}})();</script>
 <script src="analytics.js" defer></script>
-<script src="specials/specials.js?v=202612231600"></script>
+<script src="specials/specials.js?v=202612231650"></script>
 </head>
 <body>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
@@ -198,6 +198,7 @@ main{padding-block:22px 40px}
       <div class="view" role="group">
         <button id="v-out" type="button" aria-pressed="true"></button>
         <button id="v-in" type="button" aria-pressed="false"></button>
+        <button id="v-cut" type="button" aria-pressed="false" hidden></button>
       </div>
     </div>
     <div class="info">
@@ -461,12 +462,13 @@ const SEASONAL={choc_strawberries:1};
 const GROUP={rect_r01:'rect',rect_r02:'rect',rect_r03:'rect',rect_r04:'rect',rect_r05:'rect',coconut_cream:'order',lemon_cake:'order',biscoff_cake:'order',german_chocolate:'order',chocolate_dubai:'order',sheet_cake:'sheet',tres_leches_sheet:'sheet'};
 P.forEach(p => { if (GROUP[p.id]) p.group = GROUP[p.id]; });
 P.forEach(p => { if (p.id==='turtle_cheesecake') p.nuts = true; });
+const CUT={red_velvet_cake:1,vanilla_buttercream:1,chocolate_buttercream:1,chocolate_ganache:1,carrot_cake:1,strawberry_shortcake:1,bts:1,strawberry_lovers_cake:1,oreo_mousse:1,turtle_cheesecake:1,oreo_cheesecake:1,ny_cheesecake:1,biscoff_cheesecake:1}; // pastel + su rebanada: img/{id}-cut.webp
 const PHOTOS={croissant_sandwich:1,french_toast:1,yogurt_parfait:1,smoked_salmon_toast:1,avocado_toast:1,turkey_blt:1,caprese_sandwich:1,chicken_salad_croissant:1,tuna_salad_croissant:1,chilaquiles:1,choc_strawberries:1,rect_r01:2,rect_r02:2,rect_r03:2,rect_r04:2,rect_r05:2,raspberry_cream_puff:2,strawberry_cream_puff:2,tres_leches_personal:2,blueberry_tart:2,fruit_tart:2,black_forest_pastry:1,apple_butter_pecan:2,carrot_cake:2,oreo_mousse:2,vanilla_raspberry:2,gender_reveal_cake:1,oreo_cheesecake:2,biscoff_cheesecake:2,tiramisu:1,pistachio_raspberry_mousse:2,ny_cheesecake:2,turtle_cheesecake:2,red_velvet_cake:2,vanilla_buttercream:2,chocolate_buttercream:2,chocolate_ganache:2,bts:2,strawberry_shortcake:2,strawberry_lovers_cake:2,
   creme_brulee:1,cannoli:1,eclair:1,lemon_bar:1,cake_pops:1};
 P.forEach(p => { if (SEASONAL[p.id]) p.seasonal = true; if (PHOTOS[p.id]){ p.photo = true; p.views = PHOTOS[p.id]; } });
 
 
-const BUILD = '202612231600';
+const BUILD = '202612231650';
 let lang = 'es', cat = 'cupcakes', tag = null, current = -1, view = 'out', list = [];
 try { const s = JSON.parse(localStorage.getItem('ytb-cat') || '{}'); if (s.lang) lang = s.lang; } catch(e) {}
 const $ = id => document.getElementById(id);
@@ -562,11 +564,13 @@ function openP(i, keepView){
   current = (i + list.length) % list.length;
   if (!keepView) view = 'out';
   const p = list[current], L = p[lang], t = T[lang];
+  const hasCut = !!CUT[p.id] && p.photo !== false; if (view==='cut' && !hasCut) view = 'out';
   const has = p.photo !== false;
   $('p-img').hidden = !has; $('pend-box').hidden = has; $('pend-box').innerHTML = has ? '' : pend(p);
   document.querySelector('.view').hidden = !has || p.views === 1;
   const lo = p.cat === 'slices' ? t.in : p.views === 2 ? t.side : t.out, li = p.views === 2 ? t.top : t.in;
-  if (has){ $('p-img').src = `img/${p.id}-${view}.webp?v=${BUILD}`; $('p-img').alt = `${p.name} — ${view==='out'?lo:li}`; }
+  if (has){ $('p-img').src = `img/${p.id}-${view}.webp?v=${BUILD}`; $('p-img').alt = `${p.name} — ${view==='out'?lo:view==='in'?li:t.in}`; }
+  $('v-cut').hidden = !hasCut; $('v-cut').textContent = t.in; $('v-cut').setAttribute('aria-pressed', view==='cut');
   $('v-out').textContent = lo; $('v-in').textContent = li;
   $('v-out').setAttribute('aria-pressed', view==='out'); $('v-in').setAttribute('aria-pressed', view==='in');
   $('p-cat').textContent = t.catLabel[p.cat]; $('p-name').textContent = p.name; $('p-tl').textContent = L.tl; $('p-desc').textContent = L.d;
@@ -598,6 +602,7 @@ $('sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeP(
 $('prev').onclick = () => openP(current - 1);
 $('next').onclick = () => openP(current + 1);
 $('v-out').onclick = () => { view='out'; openP(current, true); };
+$('v-cut').onclick = () => { view='cut'; openP(current, true); };
 $('v-in').onclick = () => { view='in'; openP(current, true); };
 document.addEventListener('keydown', e => {
   if ($('sheet').hidden) return;
