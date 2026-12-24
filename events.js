@@ -12,7 +12,7 @@ window.YTB_EVENTS = [
         pts:['Café especial o té a elegir','Scones recién horneados con mermelada y crema','Mini postres y mini sándwiches','Reserve con un día de anticipación'], cta:'Reservar mi Tea Party'},
     en:{o:'Tea Party (High-Tea)', e:'Tea Party · High-Tea', t:'Tea Party', d:'The Yummy Tummy High-Tea experience: a three-tier Tea Tower served on fine china, to share with your friends, your mom or your group.',
         pts:['Specialty coffee or tea of your choice','Fresh-baked scones with jam and cream','Mini desserts and mini sandwiches','Book one day in advance'], cta:'Book my Tea Party'} },
-  { id:'photo', icon:'camera', img:'', price:'', where:'Humble',
+  { id:'photo', icon:'camera', img:['img/ev-photo-1.webp','img/ev-bradley-2.webp'], price:'', where:'Humble',
     es:{o:'Sesión de fotos', e:'Sesión de fotos', t:'Sesión de fotos', d:'Use nuestro salón rosa como estudio. Ideal para maternidad, quinceañeras, smash cake, marca personal o contenido para redes.',
         pts:['El salón decorado como fondo','Agregue un pastel o postres para la sesión','Pregunte por horarios disponibles'], cta:'Reservar sesión'},
     en:{o:'Photo session', e:'Photo session', t:'Photo Session', d:'Use our pink salon as your studio. Perfect for maternity, quinceañeras, smash cakes, personal branding or social content.',
