@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#F1DBDD">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="os-theme.css?v=7">
+<link rel="stylesheet" href="os-theme.css?v=8">
 <link rel="stylesheet" href="connect.css?v=4">
 <script>(function(){try{var q=new URLSearchParams(location.search).get('look');if(q==='os')localStorage.setItem('ytb-look','os');if(q==='classic')localStorage.removeItem('ytb-look');if(localStorage.getItem('ytb-look')==='os')document.documentElement.classList.add('os');}catch(e){}})();</script>
 <script src="analytics.js" defer></script>
@@ -171,7 +171,7 @@ main{padding-block:22px 40px}
       <img class="logo" id="home-logo" src="img/logo.png?v=3" alt="Yummy Tummy Bakery" role="button" tabindex="0" style="cursor:pointer">
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span id="menuLbl"></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
       <button class="sp-pill" id="spBtn" type="button"><span id="spLbl">Specials</span><i id="spNew"></i></button>
-      <button class="sp-pill ev-pill" id="evBtn" type="button"><span id="evLbl">Events</span></button>
+      <button class="sp-pill ev-pill" id="evBtn" type="button"><svg class="ev-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-11 7 7-11 4z"/><path d="M13 4c.5 1.5-.5 2.5-1.5 3M18 6.5c-1.5 0-2 1-2 2M20 11.5c-1.5-.5-2.5.5-3 1.5"/><circle cx="15.5" cy="3.5" r=".6" fill="currentColor"/><circle cx="20.5" cy="8" r=".6" fill="currentColor"/></svg><span id="evLbl">Events</span></button>
       <a class="job-pill" id="jobBtn" href="specials/my-first-job/?utm_source=catalogo" hidden><span class="job-dot"></span><span id="jobLbl">Jobs</span></a>
       <div class="spacer"></div>
       <div class="lang" role="group" aria-label="Language">
@@ -476,7 +476,7 @@ const PHOTOS={croissant_sandwich:1,french_toast:1,yogurt_parfait:1,smoked_salmon
 P.forEach(p => { if (SEASONAL[p.id]) p.seasonal = true; if (PHOTOS[p.id]){ p.photo = true; p.views = PHOTOS[p.id]; } });
 
 
-const BUILD = '202612232030';
+const BUILD = '202612232055';
 let lang = 'es', cat = 'cupcakes', tag = null, current = -1, view = 'out', list = [];
 try { const s = JSON.parse(localStorage.getItem('ytb-cat') || '{}'); if (s.lang) lang = s.lang; } catch(e) {}
 const $ = id => document.getElementById(id);
