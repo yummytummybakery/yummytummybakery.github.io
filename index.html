@@ -16,9 +16,10 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="os-theme.css?v=2">
+<link rel="stylesheet" href="connect.css?v=1">
 <script>(function(){try{var q=new URLSearchParams(location.search).get('look');if(q==='os')localStorage.setItem('ytb-look','os');if(q==='classic')localStorage.removeItem('ytb-look');if(localStorage.getItem('ytb-look')==='os')document.documentElement.classList.add('os');}catch(e){}})();</script>
 <script src="analytics.js" defer></script>
-<script src="specials/specials.js?v=202612231625"></script>
+<script src="specials/specials.js?v=202612231805"></script>
 </head>
 <body>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
@@ -212,6 +213,7 @@ main{padding-block:22px 40px}
       <dl class="inside" id="p-rows"></dl>
       <div class="seasonnote" id="p-seasonnote" hidden></div>
       <div class="allergy" id="p-allergy" hidden></div>
+      <button class="p-order" id="p-order" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><span></span></button>
       <div class="nav">
         <button id="prev" type="button"></button>
         <button id="next" type="button"></button>
@@ -471,7 +473,7 @@ const PHOTOS={croissant_sandwich:1,french_toast:1,yogurt_parfait:1,smoked_salmon
 P.forEach(p => { if (SEASONAL[p.id]) p.seasonal = true; if (PHOTOS[p.id]){ p.photo = true; p.views = PHOTOS[p.id]; } });
 
 
-const BUILD = '202612231625';
+const BUILD = '202612231805';
 let lang = 'es', cat = 'cupcakes', tag = null, current = -1, view = 'out', list = [];
 try { const s = JSON.parse(localStorage.getItem('ytb-cat') || '{}'); if (s.lang) lang = s.lang; } catch(e) {}
 const $ = id => document.getElementById(id);
@@ -571,7 +573,7 @@ function pend(p){ const t=T[lang]; return `<div class="pend" title="${p.code}"><
 function renderAll(){
   document.documentElement.lang = lang;
   $('lang-es').setAttribute('aria-pressed', lang==='es'); $('lang-en').setAttribute('aria-pressed', lang==='en');
-  renderTabs(); renderChips(); renderGrid();
+  renderTabs(); renderChips(); renderGrid(); if (window.YTB_connect) YTB_connect.render();
   $('homebar').className = 'homebar';
   $('homebar').innerHTML = cat !== CATS[0] ? `<button class="home-btn" type="button">${T[lang].home}</button>` : '';
   const at = $('tab-' + cat); if (at) at.scrollIntoView({block:'nearest', inline:'nearest'});
@@ -603,8 +605,10 @@ function openP(i, keepView){
   $('p-season').hidden = !(p.seasonal || p.group==='order' || p.group==='sheet'); $('p-season').classList.toggle('low', !!p.seasonal); $('p-season').textContent = p.seasonal ? t.season : t.order; $('p-seasonnote').hidden = !note; $('p-seasonnote').innerHTML = note;
   $('p-allergy').hidden = false; $('p-allergy').innerHTML = p.nuts ? t.allergy : t.allergyAll;
   $('prev').textContent = t.prev; $('next').textContent = t.next;
+  $('p-order').hidden = p.cat === 'specials';
   $('sheet').hidden = false; document.body.style.overflow = 'hidden';
 }
+$('p-order').onclick = () => { const p = list[current]; if (p && window.YTB_connect){ YTB_connect.openOrder(p.name + (p.sz ? '' : '')); } };
 function closeP(){ $('sheet').hidden = true; current = -1; document.body.style.overflow = ''; }
 
 document.addEventListener('click', e => {
@@ -662,6 +666,7 @@ renderAll();
 })();
 </script>
 
+<script src="connect.js?v=1"></script>
 </body></html>
 </body>
 </html>
