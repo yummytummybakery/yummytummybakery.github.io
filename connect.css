@@ -127,3 +127,10 @@ html.lang-gate .ytb-dock{opacity:0;pointer-events:none}
 .ev-cta:active{transform:scale(.98)}
 .ytb-om label[hidden]{display:none}
 @media (max-width:760px){.ev-grid{grid-template-columns:1fr}.ev-body h3{font-size:24px}}
+.ev-ph{aspect-ratio:4/3}
+.ev-track{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.ev-track::-webkit-scrollbar{display:none}
+.ev-track img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:center}
+.ev-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.ev-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:all .25s}
+.ev-dots i.on{width:20px;border-radius:4px;background:#fff}
