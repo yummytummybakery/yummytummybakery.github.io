@@ -25,14 +25,20 @@ const TX = {
       qty:'Cantidad', store:'¿Dónde lo recoges?', date:'Fecha de retiro', pick:'Elige una fecha', notes:'Notas (opcional)', notesPh:'Mensaje en el pastel, colores, alergias…',
       send:'Enviar pedido', sending:'Enviando…', req:'Completa los campos marcados.',
       thanksH:'¡Gracias por su pedido!', thanks:'Gracias por realizar su pedido en Yummy Tummy Bakery. Nuestro equipo se comunicará con usted y recibirá la opción de pago en línea en menos de 24 horas. ¡Gracias por preferirnos!',
-      mailNote:'Se abrió su app de correo con el pedido ya escrito. Solo toque Enviar.', num:'Su número de pedido', close:'Cerrar', err:'No se pudo enviar. Intente de nuevo o llámenos.'},
+      mailNote:'Se abrió su app de correo con el pedido ya escrito. Solo toque Enviar.', num:'Su número de pedido', close:'Cerrar', err:'No se pudo enviar. Intente de nuevo o llámenos.',
+      bTitle:'Reservar', bSub:'Cuéntenos qué necesita. Nuestro equipo le confirma la disponibilidad y el precio.', bWhat:'¿Qué quiere reservar?', bKind:'Tipo de evento', bDate:'Fecha', bDatePref:'Fecha preferida (opcional)', bTime:'Hora', bAny:'Cualquier hora',
+      bGuests:'Número de personas', bSend:'Enviar solicitud', bNum:'Su número de solicitud', bThanksH:'¡Gracias por su solicitud!',
+      bThanks:'Recibimos su solicitud en Yummy Tummy Bakery. Nuestro equipo se comunicará con usted en menos de 24 horas para confirmar la disponibilidad, el precio y los detalles. ¡Gracias por preferirnos!', other:'Otro'},
   en:{follow:'Follow us', order:'Order online', orderThis:'Order this item',
       title:'Order online', sub:'Leave your details and what you would like. Our team will contact you to confirm the details.',
       name:'Full name', phone:'Phone', email:'Email', product:'What would you like to order?', productPh:'E.g. Red Velvet 8", 12 cupcakes…',
       qty:'Quantity', store:'Where will you pick it up?', date:'Pickup date', pick:'Choose a date', notes:'Notes (optional)', notesPh:'Message on the cake, colors, allergies…',
       send:'Send order', sending:'Sending…', req:'Please complete the highlighted fields.',
       thanksH:'Thank you for your order!', thanks:'Thank you for placing your order with Yummy Tummy Bakery. Our team will contact you, and you will receive your online payment link within 24 hours. Thank you for choosing us!',
-      mailNote:'Your email app opened with the order already written. Just tap Send.', num:'Your order number', close:'Close', err:'We could not send it. Please try again or call us.'}
+      mailNote:'Your email app opened with the order already written. Just tap Send.', num:'Your order number', close:'Close', err:'We could not send it. Please try again or call us.',
+      bTitle:'Book', bSub:'Tell us what you need. Our team will confirm availability and price.', bWhat:'What would you like to book?', bKind:'Type of event', bDate:'Date', bDatePref:'Preferred date (optional)', bTime:'Time', bAny:'Any time',
+      bGuests:'Number of guests', bSend:'Send request', bNum:'Your request number', bThanksH:'Thank you for your request!',
+      bThanks:'We received your request at Yummy Tummy Bakery. Our team will contact you within 24 hours to confirm availability, price and details. Thank you for choosing us!', other:'Other'}
 };
 const lang = () => { try { return (JSON.parse(localStorage.getItem('ytb-cat')||'{}').lang) === 'en' ? 'en' : 'es'; } catch(e){ return 'es'; } };
 const src = (() => { const q = new URLSearchParams(location.search); return (q.get('utm_source') || q.get('src') || '').toLowerCase(); })();
@@ -147,6 +153,79 @@ function done(t, order, viaMail){
     <button class="ytb-om-send" type="button" data-close>${t.close}</button></div>`;
 }
 
+
+/* ---------- Booking (Eventos) ---------- */
+function openBooking(id){
+  const t = TX[lang()], l = lang(), EV = window.YTB_EVENTS || [], tm = new Date(); tm.setDate(tm.getDate() + 1);
+  const ev = EV.find(e => e.id === id) || EV[0];
+  const cel = (EV.find(e => e.id === 'celebration') || {})[l];
+  const hours = []; for (let h = 9; h <= 19; h++) hours.push(h);
+  const hh = h => l === 'es' ? `${h > 12 ? h - 12 : h}:00 ${h >= 12 ? 'PM' : 'AM'}` : `${h > 12 ? h - 12 : h}:00 ${h >= 12 ? 'PM' : 'AM'}`;
+  m.innerHTML = `<div class="ytb-om-card" role="dialog" aria-modal="true" aria-labelledby="ytbOmH">
+    <button class="ytb-om-x" type="button" data-close aria-label="${t.close}">${ICON.x}</button>
+    <form id="ytbForm" novalidate>
+      <h2 id="ytbOmH">${t.bTitle}</h2><p class="ytb-om-sub">${t.bSub}</p>
+      <label>${t.bWhat}<select name="service">${EV.map(e => `<option value="${e.id}"${e.id === ev.id ? ' selected' : ''}>${(e[l] || e.en).o || (e[l] || e.en).t}</option>`).join('')}</select></label>
+      <label class="b-kind">${t.bKind}<select name="kind">${cel ? cel.chips.map(c => `<option>${c}</option>`).join('') : ''}<option>${t.other}</option></select></label>
+      <label class="b-date"><span class="b-dlbl">${t.bDate}</span><span class="ytb-date"><span class="ytb-date-v" data-ph="${t.pick}">${t.pick}</span><input name="date" type="date" min="${iso(tm)}"></span></label>
+      <div class="ytb-two"><label class="b-time">${t.bTime}<select name="time"><option value="">${t.bAny}</option>${hours.map(h => `<option value="${hh(h)}">${hh(h)}</option>`).join('')}</select></label>
+        <label>${t.bGuests}<input name="guests" type="number" inputmode="numeric" min="1" max="200" placeholder="10"></label></div>
+      <label>${t.name}<input name="name" required maxlength="100" autocomplete="name"></label>
+      <div class="ytb-two"><label>${t.phone}<input name="phone" type="tel" required maxlength="30" autocomplete="tel" inputmode="tel"></label>
+        <label>${t.email}<input name="email" type="email" required maxlength="120" autocomplete="email"></label></div>
+      <label>${t.notes}<textarea name="notes" rows="2" maxlength="300"></textarea></label>
+      <input name="website" class="ytb-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="ytb-om-err" hidden></p>
+      <button class="ytb-om-send" type="submit">${t.bSend}</button>
+    </form></div>`;
+  const f = m.querySelector('form'), dv = m.querySelector('.ytb-date-v');
+  const sync = () => {
+    const sv = f.service.value, cls = sv === 'class';
+    m.querySelector('.b-kind').hidden = sv !== 'celebration';
+    m.querySelector('.b-time').hidden = cls;
+    m.querySelector('.b-dlbl').textContent = cls ? t.bDatePref : t.bDate;
+  };
+  f.service.addEventListener('change', sync); sync();
+  f.date.addEventListener('input', () => { dv.textContent = f.date.value ? pretty(f.date.value, l) : dv.dataset.ph; dv.classList.toggle('set', !!f.date.value); });
+  f.onsubmit = e => { e.preventDefault(); submitBooking(f, t, l); };
+  m.hidden = false; document.documentElement.classList.add('ytb-om-open');
+  track('book_' + ev.id);
+}
+function submitBooking(f, t, l){
+  const err = f.querySelector('.ytb-om-err'), cls = f.service.value === 'class';
+  let bad = false;
+  const need = ['name','phone','email'].concat(cls ? [] : ['date']);
+  ['name','phone','email','date'].forEach(k => f[k].closest('label').classList.remove('bad'));
+  need.forEach(k => {
+    const ok = k === 'email' ? /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f[k].value.trim()) : f[k].value.trim().length > 1;
+    if (!ok){ f[k].closest('label').classList.add('bad'); bad = true; }
+  });
+  if (bad){ err.textContent = t.req; err.hidden = false; return; }
+  err.hidden = true;
+  const EV = window.YTB_EVENTS || [], ev = EV.find(e => e.id === f.service.value);
+  const d = {type:'booking', service: ev ? (ev.es.o || ev.es.t) : f.service.value, serviceId: f.service.value,
+    kind: f.service.value === 'celebration' ? f.kind.value : '', time: cls ? '' : f.time.value};
+  ['date','guests','name','phone','email','notes','website'].forEach(k => d[k] = f[k].value.trim());
+  const btn = f.querySelector('.ytb-om-send'); btn.disabled = true; btn.textContent = t.sending;
+  if (!API){
+    const body = `Solicitud de reserva — Catálogo Yummy Tummy\n\nServicio: ${d.service}${d.kind ? ' · ' + d.kind : ''}\nFecha: ${d.date ? pretty(d.date, 'es') : '—'}\nHora: ${d.time || '—'}\nPersonas: ${d.guests || '—'}\n\nNombre: ${d.name}\nTeléfono: ${d.phone}\nEmail: ${d.email}\nNotas: ${d.notes || '—'}`;
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Reserva · ' + d.service)}&body=${encodeURIComponent(body)}`;
+    doneB(t, null, true); return;
+  }
+  send(d).then(r => {
+    if (r && r.ok) doneB(t, r.order, false);
+    else { btn.disabled = false; btn.textContent = t.bSend; err.textContent = t.err; err.hidden = false; }
+  });
+}
+function doneB(t, order, viaMail){
+  m.querySelector('.ytb-om-card').innerHTML = `<button class="ytb-om-x" type="button" data-close aria-label="${t.close}">${ICON.x}</button>
+    <div class="ytb-om-done"><div class="ytb-ok">✓</div><h2>${t.bThanksH}</h2>
+    ${order ? `<p class="ytb-num">${t.bNum}<b>${order}</b></p>` : ''}
+    <p>${viaMail ? t.mailNote + '<br><br>' : ''}${t.bThanks}</p>
+    <button class="ytb-om-send" type="button" data-close>${t.close}</button></div>`;
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-book]'); if (b) openBooking(b.dataset.book); });
+
 /* ---------- Text + hooks ---------- */
 function render(){
   const t = TX[lang()];
@@ -155,5 +234,5 @@ function render(){
   const pb = document.getElementById('p-order'); if (pb) pb.querySelector('span').textContent = t.orderThis;
 }
 render();
-window.YTB_connect = {render, openOrder};
+window.YTB_connect = {render, openOrder, openBooking};
 })();

@@ -103,3 +103,27 @@ html.lang-gate .ytb-dock{opacity:0;pointer-events:none}
 .lg-flag svg{width:100%;height:100%;display:block}
 .lg-opts b{font-size:17px;font-weight:600}
 .lg-opts small{font-size:12px;color:#6e6e73}
+
+/* Eventos y Booking */
+.ev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:8px}
+.ev-card{display:flex;flex-direction:column;background:#fff;border:1px solid #e5e5ea;border-radius:24px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.04);font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.ev-ph{aspect-ratio:16/10;background:linear-gradient(135deg,#F1DBDD 0%,#fbf1f2 55%,#E4BEC1 100%);position:relative}
+.ev-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ev-ph-in{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;color:#C26878}
+.ev-ph-in span{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 8px 24px rgba(194,104,120,.18);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.ev-ph-in svg{width:40px;height:40px}
+.ev-ph-in small{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#C26878}
+.ev-body{display:flex;flex-direction:column;gap:10px;padding:22px 22px 22px;flex:1}
+.ev-eb{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#C26878}
+.ev-body h3{margin:0;font-size:26px;font-weight:700;letter-spacing:-.02em;color:#1d1d1f;line-height:1.1}
+.ev-body p{margin:0;color:#6e6e73;font-size:15px;line-height:1.5}
+.ev-body ul{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+.ev-body li{position:relative;padding-left:22px;font-size:14.5px;color:#1d1d1f;line-height:1.4}
+.ev-body li::before{content:"";position:absolute;left:3px;top:6px;width:8px;height:8px;border-radius:50%;background:#E4BEC1}
+.ev-chips{display:flex;flex-wrap:wrap;gap:7px}
+.ev-chips span{font-size:13.5px;font-weight:500;padding:7px 12px;border-radius:999px;background:#F1DBDD;color:#1d1d1f}
+.ev-price{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:#1d1d1f}
+.ev-cta{min-height:50px;border:0;border-radius:999px;background:#1d1d1f;color:#fff;font:600 15.5px/1 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;cursor:pointer;transition:transform .15s}
+.ev-cta:active{transform:scale(.98)}
+.ytb-om label[hidden]{display:none}
+@media (max-width:760px){.ev-grid{grid-template-columns:1fr}.ev-body h3{font-size:24px}}
