@@ -125,5 +125,16 @@ html.os .job-dot::after{content:"";position:absolute;inset:0;border-radius:50%;b
   html.os .bar .lang{order:3}
   html.os .menu-btn{order:4}
   html.os .sp-pill{order:5}
+  html.os .ev-pill{order:6}
+  html.os .menu-btn,html.os .sp-pill{flex:1 1 0;min-width:0;padding:0 10px;justify-content:center;font-size:14.5px;gap:6px}
+  html.os .menu-btn{flex-grow:1.4}
+  html.os .menu-btn #menuLbl,html.os .sp-pill span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+  html.os .sp-pill i{display:none}
 }
 @media (prefers-reduced-motion:reduce){html.os .job-dot::after{animation:none}}
+@media (max-width:380px){
+  html.os .bar .logo{width:118px;height:auto}
+  html.os .job-pill:not([hidden]){padding:0 9px;font-size:13px}
+  html.os .lang button{padding:6px 11px}
+  html.os .menu-btn,html.os .sp-pill{font-size:13.5px;padding:0 8px}
+}

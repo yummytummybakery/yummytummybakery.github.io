@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#F1DBDD">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="os-theme.css?v=5">
+<link rel="stylesheet" href="os-theme.css?v=7">
 <link rel="stylesheet" href="connect.css?v=4">
 <script>(function(){try{var q=new URLSearchParams(location.search).get('look');if(q==='os')localStorage.setItem('ytb-look','os');if(q==='classic')localStorage.removeItem('ytb-look');if(localStorage.getItem('ytb-look')==='os')document.documentElement.classList.add('os');}catch(e){}})();</script>
 <script src="analytics.js" defer></script>
@@ -171,6 +171,7 @@ main{padding-block:22px 40px}
       <img class="logo" id="home-logo" src="img/logo.png?v=3" alt="Yummy Tummy Bakery" role="button" tabindex="0" style="cursor:pointer">
       <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menuPanel"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span id="menuLbl"></span><svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button>
       <button class="sp-pill" id="spBtn" type="button"><span id="spLbl">Specials</span><i id="spNew"></i></button>
+      <button class="sp-pill ev-pill" id="evBtn" type="button"><span id="evLbl">Events</span></button>
       <a class="job-pill" id="jobBtn" href="specials/my-first-job/?utm_source=catalogo" hidden><span class="job-dot"></span><span id="jobLbl">Jobs</span></a>
       <div class="spacer"></div>
       <div class="lang" role="group" aria-label="Language">
@@ -475,7 +476,7 @@ const PHOTOS={croissant_sandwich:1,french_toast:1,yogurt_parfait:1,smoked_salmon
 P.forEach(p => { if (SEASONAL[p.id]) p.seasonal = true; if (PHOTOS[p.id]){ p.photo = true; p.views = PHOTOS[p.id]; } });
 
 
-const BUILD = '202612232010';
+const BUILD = '202612232015';
 let lang = 'es', cat = 'cupcakes', tag = null, current = -1, view = 'out', list = [];
 try { const s = JSON.parse(localStorage.getItem('ytb-cat') || '{}'); if (s.lang) lang = s.lang; } catch(e) {}
 const $ = id => document.getElementById(id);
@@ -491,8 +492,9 @@ function renderTabs(){
   }).join('');
 }
 function renderMenu(){
-  const t = T[lang], cats = CATS.filter(c => c !== 'specials');
-  $('menuLbl').textContent = cat === 'specials' ? t.menu : t.tabs[cat];
+  const t = T[lang], cats = CATS.filter(c => c !== 'specials' && c !== 'events');
+  $('menuLbl').textContent = (cat === 'specials' || cat === 'events') ? t.menu : t.tabs[cat];
+  $('evLbl').textContent = t.tabs.events; $('evBtn').classList.toggle('on', cat === 'events');
   $('spLbl').textContent = t.tabs.specials; $('spNew').textContent = t.isNew;
   $('spBtn').classList.toggle('on', cat === 'specials');
   const jb = $('jobBtn'), hasJob = !!(window.YTB_jobs && YTB_jobs().length); jb.hidden = !hasJob; jb.href = 'specials/my-first-job/?utm_source=catalogo&lang=' + lang; $('jobLbl').textContent = lang==='es' ? 'Empleos' : 'Jobs'; jb.setAttribute('aria-label', lang==='es' ? 'Estamos contratando · Aplicar' : 'We are hiring · Apply');
@@ -617,6 +619,7 @@ function closeP(){ $('sheet').hidden = true; current = -1; document.body.style.o
 
 document.addEventListener('click', e => {
   if (e.target.closest('#menuBtn')){ toggleMenu(); return; }
+  if (e.target.closest('#evBtn')){ toggleMenu(false); cat = 'events'; tag = null; renderAll(); window.scrollTo({top:0}); return; }
   if (e.target.closest('#spBtn')){ toggleMenu(false); cat = 'specials'; tag = null; renderAll(); window.scrollTo({top:0}); return; }
   const mt = e.target.closest('.mtile'); if (mt){ toggleMenu(false); cat = mt.dataset.c; tag = null; renderAll(); window.scrollTo({top:0}); return; }
   if (!$('menuPanel').hidden && !e.target.closest('#menuPanel')) toggleMenu(false);
