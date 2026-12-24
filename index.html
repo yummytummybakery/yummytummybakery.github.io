@@ -16,11 +16,12 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="os-theme.css?v=10">
-<link rel="stylesheet" href="connect.css?v=4">
+<link rel="stylesheet" href="connect.css?v=6">
 <script>(function(){try{var q=new URLSearchParams(location.search).get('look');if(q==='os')localStorage.setItem('ytb-look','os');if(q==='classic')localStorage.removeItem('ytb-look');if(localStorage.getItem('ytb-look')==='os')document.documentElement.classList.add('os');}catch(e){}})();</script>
 <script src="analytics.js" defer></script>
 <script src="specials/specials.js?v=202612231840"></script>
 <script src="events.js?v=6"></script>
+<script src="ourcakes.js?v=1"></script>
 </head>
 <body>
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
@@ -229,7 +230,7 @@ main{padding-block:22px 40px}
 <script>
 const T = {
   es:{h1:{cupcakes:'Nuestros cupcakes',cakes:'Nuestros pasteles',slices:'Por rebanada',pastries:'Nuestros pastries',custom:'Custom cakes',brunch:'Lunch / Brunch',events:'Eventos y reservas',ourcakes:'Our Cakes',specials:'Especiales de temporada'},
-      sub:{cupcakes:'Toca un cupcake para ver qué lleva por dentro.',cakes:'Toca un pastel para ver qué lleva y en qué tamaños viene.',slices:'Toca una rebanada para verla por dentro y desde arriba.',pastries:'Toca un postre para ver de qué se trata.',custom:'Pasteles por pedido especial. Pregunte a nuestro equipo y le tomamos el pedido.',brunch:'Brunch todos los días hasta las 3 PM. Toque un platillo para ver qué lleva.',events:'Reserve el Bradley Room, su sesión de fotos, su evento o una clase con nosotros.',ourcakes:'Lo mejor de nuestros pasteles, en un solo lugar.',specials:'Lo especial de cada temporada: Thanksgiving, Navidad, verano y más.'},
+      sub:{cupcakes:'Toca un cupcake para ver qué lleva por dentro.',cakes:'Toca un pastel para ver qué lleva y en qué tamaños viene.',slices:'Toca una rebanada para verla por dentro y desde arriba.',pastries:'Toca un postre para ver de qué se trata.',custom:'Pasteles por pedido especial. Pregunte a nuestro equipo y le tomamos el pedido.',brunch:'Brunch todos los días hasta las 3 PM. Toque un platillo para ver qué lleva.',events:'Reserve el Bradley Room, su sesión de fotos, su evento o una clase con nosotros.',ourcakes:'Nuestras creaciones, hechas para tus momentos.',specials:'Lo especial de cada temporada: Thanksgiving, Navidad, verano y más.'},
       tabs:{cupcakes:'Cupcakes',cakes:'Pasteles',slices:'Slices',pastries:'Pastries',custom:'Custom Cakes',brunch:'Lunch/Brunch',events:'Eventos',ourcakes:'Our Cakes',specials:'Specials'},
       soon:'Pronto', isNew:'Nuevo', all:'Todos', menu:'Menú', ourProducts:'Nuestros productos', items:'productos',
       tags:{chocolate:'Chocolate',fruit:'Frutales',creamy:'Cremosos',caramel:'Caramelo',kids:'Para niños'},
@@ -258,7 +259,7 @@ const T = {
       season:'Por temporada', seasonNote:'<b>POR TEMPORADA:</b> lo preparamos solo en ciertas épocas del año. Pregunte a nuestro equipo si está disponible.',
       cat:'Cupcake'},
   en:{h1:{cupcakes:'Our cupcakes',cakes:'Our cakes',slices:'By the slice',pastries:'Our pastries',custom:'Custom cakes',brunch:'Lunch / Brunch',events:'Events & booking',ourcakes:'Our Cakes',specials:'Seasonal specials'},
-      sub:{cupcakes:'Tap a cupcake to see what’s inside.',cakes:'Tap a cake to see what’s inside and the sizes it comes in.',slices:'Tap a slice to see it inside and from above.',pastries:'Tap a pastry to learn more.',custom:'Made-to-order cakes. Ask our team and we’ll take your order.',brunch:'Brunch served daily until 3 PM. Tap a dish to see what’s in it.',events:'Book the Bradley Room, your photo session, your event or a class with us.',ourcakes:'The best of our cakes, all in one place.',specials:'What’s special each season: Thanksgiving, Christmas, summer and more.'},
+      sub:{cupcakes:'Tap a cupcake to see what’s inside.',cakes:'Tap a cake to see what’s inside and the sizes it comes in.',slices:'Tap a slice to see it inside and from above.',pastries:'Tap a pastry to learn more.',custom:'Made-to-order cakes. Ask our team and we’ll take your order.',brunch:'Brunch served daily until 3 PM. Tap a dish to see what’s in it.',events:'Book the Bradley Room, your photo session, your event or a class with us.',ourcakes:'Our creations, made for your moments.',specials:'What’s special each season: Thanksgiving, Christmas, summer and more.'},
       tabs:{cupcakes:'Cupcakes',cakes:'Cakes',slices:'Slices',pastries:'Pastries',custom:'Custom Cakes',brunch:'Lunch/Brunch',events:'Events',ourcakes:'Our Cakes',specials:'Specials'},
       soon:'Soon', isNew:'New', all:'All', menu:'Menu', ourProducts:'Our products', items:'items',
       tags:{chocolate:'Chocolate',fruit:'Fruity',creamy:'Creamy',caramel:'Caramel',kids:'Kids’ favorites'},
@@ -477,7 +478,7 @@ const PHOTOS={croissant_sandwich:1,french_toast:1,yogurt_parfait:1,smoked_salmon
 P.forEach(p => { if (SEASONAL[p.id]) p.seasonal = true; if (PHOTOS[p.id]){ p.photo = true; p.views = PHOTOS[p.id]; } });
 
 
-const BUILD = '202612232105';
+const BUILD = '202612232115';
 let lang = 'es', cat = 'cupcakes', tag = null, current = -1, view = 'out', list = [];
 try { const s = JSON.parse(localStorage.getItem('ytb-cat') || '{}'); if (s.lang) lang = s.lang; } catch(e) {}
 const $ = id => document.getElementById(id);
@@ -524,6 +525,7 @@ function renderGrid(){
   $('sub').textContent = T[lang].sub[cat] || '';
   list = items.filter(p => !tag || p.tags.includes(tag));
   if (cat === 'specials') return renderSpecials();
+  if (cat === 'ourcakes'){ if (window.YTB_renderOurCakes) YTB_renderOurCakes(lang, $('content')); return; }
   if (cat === 'events'){ if (window.YTB_renderEvents) YTB_renderEvents(lang, $('content')); return; }
   if (!items.length){
     $('content').innerHTML = `<div class="soonbox"><div class="dots"><i></i><i></i><i></i></div><h2>${T[lang].soonTitle}</h2><p>${T[lang].soonText[cat]}</p></div>`;

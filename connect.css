@@ -134,3 +134,39 @@ html.lang-gate .ytb-dock{opacity:0;pointer-events:none}
 .ev-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .ev-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:all .25s}
 .ev-dots i.on{width:20px;border-radius:4px;background:#fff}
+
+/* Our Cakes: collage de videos */
+.oc-hero{position:relative;border-radius:26px;overflow:hidden;margin-top:8px;background:#1d1d1f;font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.oc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.oc-tile{position:relative;padding:0;border:0;background:#2a2a2c;aspect-ratio:3/4;overflow:hidden;cursor:pointer}
+.oc-tile video{width:100%;height:100%;object-fit:cover;display:block;opacity:0;animation:ocIn .8s ease forwards;transition:transform .5s ease}
+.oc-tile:hover video{transform:scale(1.05)}
+@keyframes ocIn{to{opacity:1}}
+.oc-shade{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(29,29,31,.55) 0%,rgba(29,29,31,.25) 55%,rgba(29,29,31,.05) 100%)}
+.oc-card{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,88%);text-align:center;padding:28px 26px 24px;border-radius:24px;color:#fff;
+  background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);box-shadow:0 20px 60px rgba(0,0,0,.25);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  animation:ocUp .9s cubic-bezier(.2,.8,.2,1) .2s both}
+@keyframes ocUp{from{opacity:0;transform:translate(-50%,-42%)}}
+.oc-eb{display:block;font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#F1DBDD;margin-bottom:10px}
+.oc-card h2{margin:0 0 12px;font-size:clamp(26px,3.6vw,40px);font-weight:700;letter-spacing:-.025em;line-height:1.08}
+.oc-card h2 em{font-style:normal;color:#F1DBDD}
+.oc-card p{margin:0 auto 18px;max-width:440px;font-size:15px;line-height:1.5;color:rgba(255,255,255,.9)}
+.oc-cta{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:#fff;color:#1d1d1f;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+.oc-tap{text-align:center;color:#6e6e73;font-size:13px;margin:12px 0 0;font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+.oc-lb{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.88);display:grid;place-items:center;padding:20px;animation:ytbFade .2s ease}
+.oc-lb[hidden]{display:none}
+.oc-lb video{max-width:min(520px,92vw);max-height:84vh;border-radius:20px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.oc-x{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;cursor:pointer}
+.oc-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.oc-nav.l{left:16px}.oc-nav.r{right:16px}
+.oc-dots{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:6px}
+.oc-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.oc-dots i.on{width:20px;border-radius:4px;background:#fff}
+@media (max-width:760px){
+  .oc-grid{grid-template-columns:repeat(2,1fr)}
+  .oc-tile{aspect-ratio:1/1}
+  .oc-hero{border-radius:22px}
+  .oc-card{padding:22px 18px 18px;width:90%}
+  .oc-card p{font-size:14px}
+  .oc-nav{display:none}
+}
+@media (prefers-reduced-motion:reduce){.oc-tile video,.oc-card{animation:none;opacity:1}}
