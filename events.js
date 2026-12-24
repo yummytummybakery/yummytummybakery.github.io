@@ -1,23 +1,23 @@
 /* ===== Eventos y Booking (catálogo) =====
-   Para llenar datos: cambia price (ej. 'Desde $250'), cap, img (ej. 'img/ev-bradley-1.webp').
+   Para llenar datos: cambia price (ej. 'Desde $250'), cap, img (ej. 'img/ev-bradley-1.webp?v=2').
    Vacío = no se muestra. Las reservas usan el mismo Apps Script del catálogo (connect.js). */
 window.YTB_EVENTS = [
-  { id:'bradley', icon:'room', img:['img/ev-bradley-1.webp','img/ev-bradley-2.webp'], price:'', where:'Humble',
+  { id:'bradley', icon:'room', img:['img/ev-bradley-1.webp?v=2'], price:'', where:'Humble',
     es:{o:'Bradley Room (salón)', e:'Salón privado · Humble', t:'Bradley Room', d:'Nuestro salón privado inspirado en el High-Tea, en Yummy Tummy Humble. Para cumpleaños, brunches, baby showers, tea parties y más.',
         pts:['De 10 a 50 personas','Mesa puesta con nuestra vajilla de té','Menú para niños disponible'], cta:'Reservar el salón'},
     en:{o:'Bradley Room (private room)', e:'Private room · Humble', t:'Bradley Room', d:'Our private High-Tea inspired room at Yummy Tummy Humble. For birthdays, brunches, baby showers, tea parties and more.',
         pts:['10 to 50 guests','Table set with our tea china','Kids menu available'], cta:'Book the room'} },
-  { id:'tea', icon:'tea', img:['img/ev-tea-1.webp','img/ev-tea-2.webp','img/ev-tea-3.webp','img/ev-tea-4.webp','img/ev-tea-5.webp'], price:'', where:'Humble',
+  { id:'tea', icon:'tea', img:['img/ev-tea-1.webp?v=2','img/ev-tea-2.webp?v=2','img/ev-tea-3.webp?v=2','img/ev-tea-4.webp?v=2','img/ev-tea-5.webp?v=2'], price:'', where:'Humble',
     es:{o:'Tea Party (High-Tea)', e:'Tea Party · High-Tea', t:'Tea Party', d:'La experiencia High-Tea de Yummy Tummy: su Tea Tower de tres pisos servida en vajilla de porcelana, para compartir con sus amigas, su mamá o su grupo.',
         pts:['Café especial o té a elegir','Scones recién horneados con mermelada y crema','Mini postres y mini sándwiches','Reserve con un día de anticipación'], cta:'Reservar mi Tea Party'},
     en:{o:'Tea Party (High-Tea)', e:'Tea Party · High-Tea', t:'Tea Party', d:'The Yummy Tummy High-Tea experience: a three-tier Tea Tower served on fine china, to share with your friends, your mom or your group.',
         pts:['Specialty coffee or tea of your choice','Fresh-baked scones with jam and cream','Mini desserts and mini sandwiches','Book one day in advance'], cta:'Book my Tea Party'} },
-  { id:'photo', icon:'camera', img:['img/ev-photo-1.webp','img/ev-bradley-2.webp'], price:'', where:'Humble',
+  { id:'photo', icon:'camera', img:['img/ev-photo-1.webp?v=2'], price:'', where:'Humble',
     es:{o:'Sesión de fotos', e:'Sesión de fotos', t:'Sesión de fotos', d:'Use nuestro salón rosa como estudio. Ideal para maternidad, quinceañeras, smash cake, marca personal o contenido para redes.',
         pts:['El salón decorado como fondo','Agregue un pastel o postres para la sesión','Pregunte por horarios disponibles'], cta:'Reservar sesión'},
     en:{o:'Photo session', e:'Photo session', t:'Photo Session', d:'Use our pink salon as your studio. Perfect for maternity, quinceañeras, smash cakes, personal branding or social content.',
         pts:['Our decorated room as your backdrop','Add a cake or desserts to your shoot','Ask about available times'], cta:'Book a session'} },
-  { id:'celebration', icon:'party', img:['img/ev-celebration-1.webp','img/ev-celebration-2.webp','img/ev-celebration-3.webp'], price:'', where:'Humble',
+  { id:'celebration', icon:'party', img:['img/ev-celebration-1.webp?v=3'], price:'', where:'Humble',
     es:{o:'Evento o celebración', e:'Celebraciones', t:'Su evento con nosotros', d:'Nosotros ponemos el lugar, el pastel y los postres. Usted solo llega a celebrar.',
         chips:['Baby showers','Cumpleaños','Bridal showers','Gender reveals','Tea parties','Brunch'], cta:'Reservar mi evento'},
     en:{o:'Event or celebration', e:'Celebrations', t:'Celebrate with us', d:'We bring the place, the cake and the desserts. You just come and celebrate.',
