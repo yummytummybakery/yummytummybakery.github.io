@@ -155,10 +155,10 @@ html.os .mpanel{max-height:calc(100dvh - 100px);overflow-y:auto;overflow-x:hidde
 html.os .mgrid{display:grid !important;grid-template-columns:1fr !important;gap:10px}
 html.os .mrow{border:1px solid var(--line);border-radius:22px;background:#fff;overflow:hidden;transition:box-shadow .2s,border-color .2s;min-width:0}
 html.os .mrow.open{border-color:var(--edge);box-shadow:0 10px 30px rgba(0,0,0,.07)}
-html.os .mhead{display:flex;align-items:center;gap:12px;width:100%;min-height:84px;padding:12px 16px 12px 20px;border:0;background:none;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
-html.os .mhead .mtx{display:grid;gap:3px;min-width:0}
-html.os .mhead .mtx b{font-size:19px;font-weight:700;letter-spacing:-.015em}
-html.os .mhead .mtx small{font-size:13px;color:var(--muted)}
+html.os .mgh{display:flex;align-items:center;gap:12px;width:100%;min-height:84px;padding:12px 16px 12px 20px;border:0;background:none;cursor:pointer;font:inherit;color:var(--ink);text-align:left}
+html.os .mgh .mtx{display:grid;gap:3px;min-width:0}
+html.os .mgh .mtx b{font-size:19px;font-weight:700;letter-spacing:-.015em}
+html.os .mgh .mtx small{font-size:13px;color:var(--muted)}
 html.os .mrow.open .mtx b{color:var(--accent)}
 html.os .mstack{margin-left:auto;display:flex;flex:none}
 html.os .mstack span{width:56px;height:56px;border-radius:50%;background:#fafafa;border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.08);display:grid;place-items:center;overflow:hidden;margin-left:-14px}
@@ -179,9 +179,12 @@ html.os .mtname{font-size:12.5px;font-weight:500;line-height:1.25;display:-webki
 html.os .mall{display:flex;justify-content:center;width:calc(100% - 32px);margin:0 16px 16px;min-height:48px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:600 15px/1 var(--sans);cursor:pointer}
 @media (max-width:760px){
   html.os .mgrid2{grid-template-columns:repeat(3,minmax(0,1fr));padding:2px 14px 12px}
-  html.os .mhead{min-height:76px;padding:10px 12px 10px 16px}
-  html.os .mhead .mtx b{font-size:18px}
-  html.os .mstack span{width:48px;height:48px}
+  html.os .mgh{min-height:62px;padding:8px 10px 8px 16px}
+  html.os .mgh .mtx b{font-size:18px}
+  html.os .mstack span{width:42px;height:42px;margin-left:-10px}
+  html.os .mgh .mtx small{font-size:12.5px}
+  html.os .mgrid{gap:8px}
+  html.os .mhead b{font-size:24px}
   html.os .mpanel{max-height:calc(100dvh - 190px);padding-bottom:20px}
 }
 @media (max-width:760px){
@@ -190,3 +193,10 @@ html.os .mall{display:flex;justify-content:center;width:calc(100% - 32px);margin
   html.os .sp-pill i{display:inline-block}
 }
 @media (max-width:380px){html.os .menu-btn,html.os .sp-pill{font-size:13.5px}}
+
+html.os #mHead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:6px 4px 12px;color:var(--ink)}
+html.os #mHead b{font-size:28px;font-weight:800;letter-spacing:-.025em;line-height:1.1}
+html.os #mHead span{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:600;color:var(--accent)}
+html.os #mHead svg{width:15px;height:15px;animation:mbob 1.4s ease-in-out infinite}
+@keyframes mbob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
+@media (max-width:760px){html.os #mHead{margin:2px 4px 10px}html.os #mHead b{font-size:25px}}

@@ -15,7 +15,7 @@
 <meta name="theme-color" content="#F1DBDD">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="os-theme.css?v=15">
+<link rel="stylesheet" href="os-theme.css?v=16">
 <link rel="stylesheet" href="connect.css?v=7">
 <script>(function(){try{var q=new URLSearchParams(location.search).get('look');if(q==='os')localStorage.setItem('ytb-look','os');if(q==='classic')localStorage.removeItem('ytb-look');if(localStorage.getItem('ytb-look')==='os')document.documentElement.classList.add('os');}catch(e){}})();</script>
 <script src="analytics.js" defer></script>
@@ -478,7 +478,7 @@ const PHOTOS={croissant_sandwich:1,french_toast:1,yogurt_parfait:1,smoked_salmon
 P.forEach(p => { if (SEASONAL[p.id]) p.seasonal = true; if (PHOTOS[p.id]){ p.photo = true; p.views = PHOTOS[p.id]; } });
 
 
-const BUILD = '202612232220';
+const BUILD = '202612232235';
 let lang = 'es', cat = 'cupcakes', tag = null, current = -1, view = 'out', list = [];
 try { const s = JSON.parse(localStorage.getItem('ytb-cat') || '{}'); if (s.lang) lang = s.lang; } catch(e) {}
 const $ = id => document.getElementById(id);
@@ -503,7 +503,7 @@ function renderMenu(){
   $('spLbl').textContent = t.tabs.specials; $('spNew').textContent = t.isNew;
   $('spBtn').classList.toggle('on', cat === 'specials');
   const jb = $('jobBtn'), hasJob = !!(window.YTB_jobs && YTB_jobs().length); jb.hidden = !hasJob; jb.href = 'specials/my-first-job/?utm_source=catalogo&lang=' + lang; $('jobLbl').textContent = lang==='es' ? 'Empleos' : 'Jobs'; jb.setAttribute('aria-label', lang==='es' ? 'Estamos contratando · Aplicar' : 'We are hiring · Apply');
-  $('mHead').textContent = t.ourProducts;
+  $('mHead').innerHTML = `<b>${t.ourProducts}:</b><span>${lang==='es' ? 'Toca un grupo para ver todo' : 'Tap a group to see everything'} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>`;
   const seeAll = lang==='es' ? 'Ver todo' : 'See all';
   $('mgrid').innerHTML = cats.map(c => {
     const items = P.filter(p => p.cat === c), n = items.length, withPh = items.filter(p => p.photo !== false);
@@ -511,7 +511,7 @@ function renderMenu(){
     const grid = items.map(p => `<button class="mthumb" type="button" data-c="${c}" data-id="${p.id}"><span class="mtimg">${p.photo === false ? `<i class="mtsoon"></i>` : `<img src="img/${p.id}-out.webp?v=${BUILD}" alt="" loading="lazy">`}</span><span class="mtname">${p.name}</span></button>`).join('');
     const open = menuOpen === c;
     return `<div class="mrow${open ? ' open' : ''}" data-row="${c}">
-      <button class="mhead" type="button" data-toggle="${c}" aria-expanded="${open}">
+      <button class="mgh" type="button" data-toggle="${c}" aria-expanded="${open}">
         <span class="mtx"><b>${t.tabs[c]}</b><small>${n ? n + ' ' + t.items : t.soon}</small></span>
         <span class="mstack">${stack}</span>
         <svg class="mchev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
@@ -647,7 +647,7 @@ document.addEventListener('click', e => {
   if (e.target.closest('#evBtn')){ toggleMenu(false); cat = 'events'; tag = null; renderAll(); window.scrollTo({top:0}); return; }
   if (e.target.closest('#spBtn')){ toggleMenu(false); cat = 'specials'; tag = null; renderAll(); window.scrollTo({top:0}); return; }
   const tg = e.target.closest('[data-toggle]'); if (tg){ const c = tg.dataset.toggle, row = tg.closest('.mrow'), was = row.classList.contains('open');
-    document.querySelectorAll('.mrow.open').forEach(r => { r.classList.remove('open'); r.querySelector('.mhead').setAttribute('aria-expanded','false'); });
+    document.querySelectorAll('.mrow.open').forEach(r => { r.classList.remove('open'); r.querySelector('.mgh').setAttribute('aria-expanded','false'); });
     if (!was){ row.classList.add('open'); tg.setAttribute('aria-expanded','true'); menuOpen = c; setTimeout(() => row.scrollIntoView({block:'nearest', behavior:'smooth'}), 260); } else menuOpen = null; return; }
   const th = e.target.closest('.mthumb'); if (th){ toggleMenu(false); cat = th.dataset.c; tag = null; renderAll(); window.scrollTo({top:0}); if (th.dataset.id){ const k = list.findIndex(p => p.id === th.dataset.id); if (k >= 0) openP(k); } return; }
   const mt = e.target.closest('.mtile'); if (mt){ toggleMenu(false); cat = mt.dataset.c; tag = null; renderAll(); window.scrollTo({top:0}); return; }
