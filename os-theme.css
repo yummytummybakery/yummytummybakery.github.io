@@ -141,3 +141,12 @@ html.os .job-dot::after{content:"";position:absolute;inset:0;border-radius:50%;b
 html.os .ev-ico{width:17px;height:17px;flex:none;color:var(--accent);transform-origin:30% 80%;animation:evWiggle 4s ease-in-out 2s infinite}
 @keyframes evWiggle{0%,88%,100%{transform:rotate(0)}91%{transform:rotate(-12deg)}94%{transform:rotate(9deg)}97%{transform:rotate(-4deg)}}
 @media (prefers-reduced-motion:reduce){html.os .ev-ico{animation:none}}
+html.os .menu-btn.on:not([aria-expanded="true"]){background:rgba(228,190,193,.42);border-color:rgba(194,104,120,.2)}
+@media (max-width:760px){
+  html.os .menu-btn{flex-grow:1}
+  html.os .menu-btn,html.os .sp-pill{padding:0 8px;font-size:13.5px;gap:5px}
+  html.os .menu-btn .chev{display:none}
+  html.os .ev-ico{width:15px;height:15px}
+}
+@media (max-width:380px){html.os .menu-btn,html.os .sp-pill{padding:0 6px;font-size:12.5px}}
+@media (max-width:760px){html.os .menu-btn,html.os .sp-pill{flex:1 1 auto}}
