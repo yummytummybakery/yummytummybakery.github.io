@@ -1,8 +1,8 @@
 /* ===== Eventos y Booking (catálogo) =====
-   Para llenar datos: cambia price (ej. 'Desde $250'), cap, img (ej. 'img/ev-bradley-1.webp?v=2').
+   Para llenar datos: cambia price (ej. 'Desde $250'), cap, img (ej. 'img/ev-bradley-1.webp?v=3').
    Vacío = no se muestra. Las reservas usan el mismo Apps Script del catálogo (connect.js). */
 window.YTB_EVENTS = [
-  { id:'bradley', icon:'room', img:['img/ev-bradley-1.webp?v=2'], price:'', where:'Humble',
+  { id:'bradley', icon:'room', img:['img/ev-bradley-1.webp?v=3'], price:'', where:'Humble',
     es:{o:'Bradley Room (salón)', e:'Salón privado · Humble', t:'Bradley Room', d:'Nuestro salón privado inspirado en el High-Tea, en Yummy Tummy Humble. Para cumpleaños, brunches, baby showers, tea parties y más.',
         pts:['De 10 a 50 personas','Mesa puesta con nuestra vajilla de té','Menú para niños disponible'], cta:'Reservar el salón'},
     en:{o:'Bradley Room (private room)', e:'Private room · Humble', t:'Bradley Room', d:'Our private High-Tea inspired room at Yummy Tummy Humble. For birthdays, brunches, baby showers, tea parties and more.',
