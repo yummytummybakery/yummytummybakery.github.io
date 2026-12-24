@@ -10,7 +10,7 @@ window.YTB_SPECIALS = [
   { slug:'gift-cards', status:'open', qr:'img/qr-gift-cards.png',
     en:{e:'Gift cards', t:'Gift Cards', d:'Give something sweet. Digital gift cards of $25, $50 and $100, valid in Humble and Valley Ranch.', cta:'See gift cards'},
     es:{e:'Gift cards', t:'Gift Cards', d:'Regale algo dulce. Gift cards digitales de $25, $50 y $100, válidas en Humble y Valley Ranch.', cta:'Ver gift cards'} },
-  { slug:'my-first-job', status:'open', qr:'img/qr-my-first-job.png',
+  { slug:'my-first-job', status:'open', kind:'job', qr:'img/qr-my-first-job.png',
     en:{e:'We are hiring', t:'My First Job', d:'Join our Customer Service team in Humble or New Caney. No experience needed, we train you.', cta:'Apply'},
     es:{e:'Estamos contratando', t:'My First Job', d:'Únete a nuestro equipo de Atención al Cliente en Humble o New Caney. Sin experiencia, nosotros te entrenamos.', cta:'Aplicar'} },
   { slug:'santa-brunch', status:'archived',
@@ -22,8 +22,10 @@ window.YTB_SPECIALS = [
 ];
 window.YTB_activeSpecials = function(){
   const d = new Date(), p = n => String(n).padStart(2,'0'), today = `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
-  return window.YTB_SPECIALS.filter(s => s.status === 'open' && (!s.until || today <= s.until));
+  return window.YTB_SPECIALS.filter(s => s.status === 'open' && s.kind !== 'job' && (!s.until || today <= s.until));
 };
+/* Empleos: van aparte (botón Jobs del catálogo), no dentro de Especiales. */
+window.YTB_jobs = function(){ return window.YTB_SPECIALS.filter(s => s.kind === 'job' && s.status === 'open'); };
 /* Compartir: usa el menú de compartir del teléfono; si no hay, copia el link. */
 window.YTB_shareSpecial = async function(s, lang, btn){
   const url = 'https://yummytummybakery.github.io/specials/' + s.slug + '/?utm_source=share';

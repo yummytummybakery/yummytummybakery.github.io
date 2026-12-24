@@ -111,3 +111,19 @@ html.os .mtx small{font-size:13px;color:var(--muted)}
   html.os .mimg{width:44px;height:44px}
   html.os .mtx b{font-size:15px}
 }
+/* Botón Empleos */
+.job-pill{display:none}
+html.os .job-pill:not([hidden]){display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font:600 15px/1 var(--sans);color:var(--ink);text-decoration:none;
+  background:var(--glass);border:1px solid rgba(29,29,31,.08);box-shadow:var(--gshadow);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%)}
+html.os .job-dot{position:relative;width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+html.os .job-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:jobPing 2.2s ease-out infinite}
+@keyframes jobPing{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.8);opacity:0}}
+@media (max-width:760px){
+  html.os .bar{gap:8px}
+  html.os .job-pill:not([hidden]){order:2;min-height:38px;padding:0 11px;font-size:14px;gap:6px;margin-left:auto}
+  html.os .job-pill:not([hidden]) ~ .spacer{display:none}
+  html.os .bar .lang{order:3}
+  html.os .menu-btn{order:4}
+  html.os .sp-pill{order:5}
+}
+@media (prefers-reduced-motion:reduce){html.os .job-dot::after{animation:none}}

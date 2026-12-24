@@ -182,7 +182,7 @@ const T={
   ty:'¡Gracias por tu interés!',
   closed:'Las solicitudes no están abiertas en este momento. ¡Síguenos en Instagram para enterarte de nuestras próximas vacantes!'}
 };
-let L=(()=>{try{return localStorage.getItem('ytb-lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){return 'en'}})();
+let L=(()=>{try{const q=new URLSearchParams(location.search).get('lang');if(q==='es'||q==='en'){localStorage.setItem('ytb-lang',q);return q}return localStorage.getItem('ytb-lang')||((navigator.language||'').startsWith('es')?'es':'en')}catch(e){return 'en'}})();
 const pick={age:'',bilingual:'',store:'',heard:'',avail:[]};
 const $=id=>document.getElementById(id);
 function render(){
