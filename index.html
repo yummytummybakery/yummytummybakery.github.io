@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Yummy Tummy Bakery · Catalog</title>
 <meta name="description" content="Yummy Tummy Bakery catalog: cupcakes, cakes, pastries and custom cakes. Humble &amp; Valley Ranch, Houston, TX.">
-<link rel="icon" href="img/icon-192.png?v=3">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" href="img/favicon-64.png?v=4">
+<script src="favicon.js?v=1" defer></script>
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=4">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-title" content="YTB Catálogo">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -478,7 +479,7 @@ const PHOTOS={croissant_sandwich:1,french_toast:1,yogurt_parfait:1,smoked_salmon
 P.forEach(p => { if (SEASONAL[p.id]) p.seasonal = true; if (PHOTOS[p.id]){ p.photo = true; p.views = PHOTOS[p.id]; } });
 
 
-const BUILD = '202612242245';
+const BUILD = '202612242320';
 let lang = 'es', cat = 'cupcakes', tag = null, current = -1, view = 'out', list = [];
 try { const s = JSON.parse(localStorage.getItem('ytb-cat') || '{}'); if (s.lang) lang = s.lang; } catch(e) {}
 const $ = id => document.getElementById(id);
