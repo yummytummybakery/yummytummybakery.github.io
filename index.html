@@ -473,12 +473,12 @@ const GROUP={rect_r01:'rect',rect_r02:'rect',rect_r03:'rect',rect_r04:'rect',rec
 P.forEach(p => { if (GROUP[p.id]) p.group = GROUP[p.id]; });
 P.forEach(p => { if (p.id==='turtle_cheesecake') p.nuts = true; });
 const CUT={red_velvet_cake:1,vanilla_buttercream:1,chocolate_buttercream:1,chocolate_ganache:1,carrot_cake:1,strawberry_shortcake:1,bts:1,strawberry_lovers_cake:1,oreo_mousse:1,turtle_cheesecake:1,oreo_cheesecake:1,ny_cheesecake:1,biscoff_cheesecake:1}; // pastel + su rebanada: img/{id}-cut.webp
-const PHOTOS={croissant_sandwich:1,french_toast:1,yogurt_parfait:1,smoked_salmon_toast:1,avocado_toast:1,turkey_blt:1,caprese_sandwich:1,chicken_salad_croissant:1,tuna_salad_croissant:1,chilaquiles:1,choc_strawberries:1,rect_r01:2,rect_r02:2,rect_r03:2,rect_r04:2,rect_r05:2,raspberry_cream_puff:2,strawberry_cream_puff:2,tres_leches_personal:2,blueberry_tart:2,fruit_tart:2,black_forest_pastry:1,apple_butter_pecan:2,carrot_cake:2,oreo_mousse:2,vanilla_raspberry:2,gender_reveal_cake:1,oreo_cheesecake:2,biscoff_cheesecake:2,tiramisu:1,pistachio_raspberry_mousse:2,ny_cheesecake:2,turtle_cheesecake:2,red_velvet_cake:2,vanilla_buttercream:2,chocolate_buttercream:2,chocolate_ganache:2,bts:2,strawberry_shortcake:2,strawberry_lovers_cake:2,
+const PHOTOS={croissant_sandwich:1,french_toast:1,yogurt_parfait:1,smoked_salmon_toast:1,avocado_toast:1,turkey_blt:1,caprese_sandwich:1,chicken_salad_croissant:1,tuna_salad_croissant:1,chilaquiles:1,choc_strawberries:1,rect_r01:2,rect_r02:2,rect_r03:2,rect_r04:2,rect_r05:2,raspberry_cream_puff:2,strawberry_cream_puff:2,tres_leches_personal:2,blueberry_tart:2,fruit_tart:2,black_forest_pastry:1,apple_butter_pecan:2,carrot_cake:2,oreo_mousse:2,vanilla_raspberry:2,gender_reveal_cake:1,gender_reveal_bento:1,oreo_cheesecake:2,biscoff_cheesecake:2,tiramisu:1,pistachio_raspberry_mousse:2,ny_cheesecake:2,turtle_cheesecake:2,red_velvet_cake:2,vanilla_buttercream:2,chocolate_buttercream:2,chocolate_ganache:2,bts:2,strawberry_shortcake:2,strawberry_lovers_cake:2,
   creme_brulee:1,cannoli:1,eclair:1,lemon_bar:1,cake_pops:1};
 P.forEach(p => { if (SEASONAL[p.id]) p.seasonal = true; if (PHOTOS[p.id]){ p.photo = true; p.views = PHOTOS[p.id]; } });
 
 
-const BUILD = '202612232235';
+const BUILD = '202612242245';
 let lang = 'es', cat = 'cupcakes', tag = null, current = -1, view = 'out', list = [];
 try { const s = JSON.parse(localStorage.getItem('ytb-cat') || '{}'); if (s.lang) lang = s.lang; } catch(e) {}
 const $ = id => document.getElementById(id);
